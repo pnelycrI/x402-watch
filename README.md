@@ -24,3 +24,7 @@ This is a deep check of a resource or a whole manifest (up to 80 routes). You ge
 - Source: `functions/crawl.ts`, `functions/api.ts`, `site/index.html`.
 
 Wrong result for your host? Open an issue and it gets fixed within a day.
+
+## Reports
+
+- [x402 catalog health: Coinbase CDP Bazaar vs PayAI Bazaar (2026-12-27)](reports/catalog-health-2026-12-27.md): 16.1% of PayAI Bazaar hosts and 3.0% of CDP Bazaar hosts fail or are down, plus a per-host CSV for each catalog.
