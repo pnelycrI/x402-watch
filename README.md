@@ -1,0 +1,26 @@
+# x402 Watch
+
+**Live conformance board for the x402 economy:** https://pnelycri.github.io/x402-watch/
+
+Every known x402 seller (about 3,500 hosts from public indexes) is probed around the clock, the way agents and indexes see it. An unpaid request must return a usable `402` challenge, and many don't. When that breaks, buyers never see a price and Bazaar-style indexes drop the route.
+
+## Free
+
+- **Status API:** `GET https://legbdronbiaobhxhvgzg.supabase.co/functions/v1/api/status?host=api.example.com`
+  Returns the latest verdict, problem, conformance uptime % and the last 30 checks.
+- **Badge:** `![x402](https://legbdronbiaobhxhvgzg.supabase.co/functions/v1/api/badge?host=api.example.com)`
+- **Open data:** sellers and checks are readable through the public REST endpoint (see `site/index.html`).
+
+## Paid over x402: $0.01 USDC on Base
+
+`GET https://legbdronbiaobhxhvgzg.supabase.co/functions/v1/api/check?url=<resource or /.well-known/x402 URL>`
+
+This is a deep check of a resource or a whole manifest (up to 80 routes). You get a per-route verdict, fix hints, and Coinbase's Bazaar-validator verdict for failing routes. It's a standard x402 v2 `exact` payment, settled through the PayAI facilitator, so any x402 client can pay it. The endpoint itself passes Coinbase's x402 validator.
+
+## How it works
+
+- Supabase Postgres stores `sellers` and `checks`. `pg_cron` calls the `crawl` edge function every 5 minutes, which probes the 60 most overdue sellers (GET, then POST with an empty body).
+- The verdict rules match the open-source CLI and GitHub Action: [pnelycrI/x402-conformance-check](https://github.com/pnelycrI/x402-conformance-check).
+- Source: `functions/crawl.ts`, `functions/api.ts`, `site/index.html`.
+
+Wrong result for your host? Open an issue and it gets fixed within a day.
