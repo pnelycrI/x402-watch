@@ -4,7 +4,23 @@ x402 Watch tracks 5894 x402 seller hosts: the public x402 payer index plus every
 
 **Method.** We take one concrete listed resource per host (route templates are skipped) and send an unpaid GET, then POST. *Pass* means HTTP 402 with an x402 challenge (`x402Version` plus `accepts[]` with scheme, network, amount and payTo). Before a non-402 answer is counted as *fail*, it is replayed through the public Coinbase x402 validator, which sends the seller's example input. If that validator gets a valid 402, the host passes, so sellers that validate the request body before payment are not penalised. *Down* means timeouts, 429, 502–504, or a disabled hosting deployment (Vercel `x-vercel-error`). These results are host-level: a host can fail on the sampled route and still serve other routes. The two unambiguous classes are a disabled deployment and `410 Gone`, which affect every route.
 
+> **Refresh, 2026-12-27 17:50 UTC.** After this report was first published we made three accuracy fixes, and the figures below replace the headline table:
+> 1. Hosts whose catalog sample URL had gone stale were re-sampled from their live `/.well-known/x402` manifest (45 hosts).
+> 2. MCP tool endpoints (`/mcp`, paid per JSON-RPC tool call) are now *untestable* rather than *failing*, because a bare HTTP probe cannot test them. This removes `mcp.xrpl-utilities.io` and `pagetext-mcp.yashil.workers.dev` from the CDP top list.
+> 3. Challenges that offer several payment rails pass if any one `accepts[]` entry is usable.
+>
+> We also report rate-limited hosts (HTTP 429) separately: a 429 shows the host is alive but throttling our probe, not that it is broken.
+>
+> | Catalog | Hosts | Listings | Hosts failing or down | Listings on those hosts | Rate-limited (429), excluded |
+> |---|---:|---:|---:|---:|---:|
+> | Coinbase CDP Bazaar | 3734 | 58805 | **58 (1.6%)** | 209 (0.4%) | 40 hosts / 854 listings |
+> | PayAI Bazaar | 2740 | 26191 | **368 (13.4%)** | 1632 (6.2%) | 36 hosts / 140 listings |
+>
+> The conclusion holds: a PayAI listing is about eight times as likely as a CDP listing to point at a host that does not answer with a usable 402. The class tables below are from the first run. Live per-host status is at [`/feed`](https://legbdronbiaobhxhvgzg.supabase.co/functions/v1/api/feed).
+
 ## Headline
+
+*First run (superseded by the refresh above):*
 
 | Catalog | Hosts | Listings | Hosts failing or down | Listings on those hosts |
 |---|---:|---:|---:|---:|
