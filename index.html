@@ -24,6 +24,7 @@ td.h{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-al
 code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}pre{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;white-space:pre-wrap}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+.fix{color:#0a7d32;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -80,12 +81,12 @@ async function stats(){
 let timer;
 async function load(){
   const q=document.getElementById("q").value.trim().toLowerCase(), f=document.getElementById("f").value, s=document.getElementById("s").value;
-  let url=SB+"/rest/v1/sellers?select=host,status,payers,calls,checks,passes,problem,last_checked,sample_url&limit=200&order="+s+".desc.nullslast";
+  let url=SB+"/rest/v1/sellers?select=host,status,payers,calls,checks,passes,problem,last_checked,sample_url,fix_url,fix_note&limit=200&order="+s+".desc.nullslast";
   if(q)url+="&host=ilike.*"+encodeURIComponent(q)+"*";
   if(f)url+="&status=eq."+f;
   const r=await fetch(url,{headers:{...H,Prefer:"count=exact"}});const rows=await r.json();
   const total=(r.headers.get("content-range")||"").split("/")[1];
-  document.getElementById("rows").innerHTML=rows.map(x=>`<tr><td class="h"><a href="${esc(API)}/status?host=${encodeURIComponent(x.host)}" target="_blank" rel="noopener">${esc(x.host)}</a></td><td><span class="pill ${esc(x.status)}">${esc(x.status)}</span></td><td>${x.payers??""}</td><td>${x.checks?Math.round(100*x.passes/x.checks)+"% of "+x.checks:"–"}</td><td class="p">${esc(x.problem||"")}</td><td>${ago(x.last_checked)}</td></tr>`).join("");
+  document.getElementById("rows").innerHTML=rows.map(x=>`<tr><td class="h"><a href="${esc(API)}/status?host=${encodeURIComponent(x.host)}" target="_blank" rel="noopener">${esc(x.host)}</a></td><td><span class="pill ${esc(x.status)}">${esc(x.status)}</span></td><td>${x.payers??""}</td><td>${x.checks?Math.round(100*x.passes/x.checks)+"% of "+x.checks:"–"}</td><td class="p">${esc(x.problem||"")}${x.fix_url?` <a class="fix" href="${esc(x.fix_url)}" target="_blank" rel="noopener" title="${esc(x.fix_note||"")}">free fix →</a>`:""}</td><td>${ago(x.last_checked)}</td></tr>`).join("");
   document.getElementById("more").textContent=total?`Showing ${rows.length} of ${total}.`:"";
 }
 function badge(){const h=document.getElementById("bh").value.trim().toLowerCase()||"api.tickersfeed.net";const u=API+"/badge?host="+encodeURIComponent(h);document.getElementById("bimg").src=u;document.getElementById("bcode").textContent=`[![x402](${u})](https://pnelycri.github.io/x402-watch/?q=${h})`;}
