@@ -65,10 +65,13 @@ async function probe(url: string, method?: string) {
         body: m === "POST" ? "" : undefined,
       });
       const body = (await r.text()).slice(0, 30000);
+      const ve = r.headers.get("x-vercel-error");
+      if (ve) { tries.push({ method: m, http: r.status, problem: `Vercel ${ve}` }); return { url, status: "down", method: m, problem: `hosting offline: Vercel ${ve} (the 402 is Vercel's billing page, not x402)`, tries }; }
       if (r.status === 402) {
         const p: any = parse402(r.headers, body);
         tries.push({ method: m, http: 402, problem: p.problem });
-        return { url, status: p.ok ? "pass" : "fail", method: m, x402Version: p.v, networks: p.networks, bazaar: p.bazaar, problem: p.problem, tries };
+        if (p.ok || m === order[order.length - 1]) return { url, status: p.ok ? "pass" : "fail", method: m, x402Version: p.v, networks: p.networks, bazaar: p.bazaar, problem: p.problem, tries };
+        continue;
       }
       tries.push({ method: m, http: r.status });
       if (r.status === 200) return { url, status: "free", method: m, problem: "answers 200 without payment", tries };
@@ -131,7 +134,11 @@ async function deepCheck(target: string) {
   const list = urls.slice(0, 80);
   const results: any[] = await pool(list, 12, (x) => probe(x.url, x.method));
   const fails = results.filter((r) => r.status === "fail").slice(0, 8);
-  await pool(fails, 4, async (r) => { r.coinbaseValidator = await cdpValidate(r.url, r.method || r.tries?.[0]?.method || "GET"); });
+  await pool(fails, 4, async (r) => {
+    const m = r.method || ([...(r.tries || [])].reverse().find((t: any) => t.http && ![404, 405].includes(t.http))?.method) || "GET";
+    r.coinbaseValidator = await cdpValidate(r.url, m);
+    if (r.coinbaseValidator?.valid) { r.status = "pass"; r.problem = `402 only with a valid request body (empty probe got ${r.tries.map((t: any) => t.http).join("/")}); Coinbase validator: VALID. Optional: return the 402 before validating the body so simple clients and indexes see it too.`; }
+  });
   const tally: Record<string, number> = {};
   for (const r of results) tally[r.status] = (tally[r.status] || 0) + 1;
   return {
@@ -143,32 +150,49 @@ async function deepCheck(target: string) {
 }
 
 // ---------- x402 seller side ----------
-function requirements(resourceUrl: string) {
+const CHECK_DESC = "x402 conformance check: probes an x402 resource or a whole /.well-known/x402 manifest (up to 80 routes) the way agents and indexes do (unpaid GET/POST), and reports per route whether it returns a usable 402 challenge, why not, how to fix it, and Coinbase's Bazaar-validator verdict for failures. $0.01 USDC.";
+const MON_DESC = "x402 uptime monitor: 30 days of webhook alerts whenever the host's x402 challenge breaks or recovers (checked several times a day), plus a public status page and README badge. $5 USDC per 30 days.";
+function requirements(resourceUrl: string, price = PRICE, description = CHECK_DESC, query: Record<string, string> = { url: "https://api.tickersfeed.net/.well-known/x402" }, example: unknown = null) {
+  const props: Record<string, unknown> = {};
+  for (const k of Object.keys(query)) props[k] = { type: "string" };
   return {
     x402Version: 2,
     error: "PAYMENT-SIGNATURE header is required",
-    resource: {
-      url: resourceUrl,
-      description: "x402 conformance check: probes an x402 resource or a whole /.well-known/x402 manifest (up to 80 routes) the way agents and indexes do (unpaid GET/POST), and reports per route whether it returns a usable 402 challenge, why not, how to fix it, and Coinbase's Bazaar-validator verdict for failures. $0.01 USDC.",
-      mimeType: "application/json",
-    },
+    resource: { url: resourceUrl, description, mimeType: "application/json" },
     accepts: [{
-      scheme: "exact", network: "eip155:8453", amount: PRICE, asset: USDC, payTo: PAY_TO, maxTimeoutSeconds: 300,
+      scheme: "exact", network: "eip155:8453", amount: price, asset: USDC, payTo: PAY_TO, maxTimeoutSeconds: 300,
       extra: { name: "USD Coin", version: "2" },
     }],
     extensions: {
       bazaar: {
         info: {
-          input: { type: "http", method: "GET", queryParams: { url: "https://api.tickersfeed.net/.well-known/x402" } },
-          output: { type: "json", example: { target: "https://api.example.com/.well-known/x402", isManifest: true, resourcesListed: 12, summary: { pass: 10, fail: 2 }, verdict: "2 resource(s) do not return a usable unpaid 402", results: [{ url: "https://api.example.com/v1/quote/{symbol}", status: "fail", problem: "route template listed as a URL: list a concrete example or answer templates with the 402" }] } },
+          input: { type: "http", method: "GET", queryParams: query },
+          output: { type: "json", example: example ?? { target: "https://api.example.com/.well-known/x402", isManifest: true, resourcesListed: 12, summary: { pass: 10, fail: 2 }, verdict: "2 resource(s) do not return a usable unpaid 402", results: [{ url: "https://api.example.com/v1/quote/{symbol}", status: "fail", problem: "route template listed as a URL: list a concrete example or answer templates with the 402" }] } },
         },
         schema: {
           $schema: "https://json-schema.org/draft/2020-12/schema", type: "object",
-          properties: { input: { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["GET"] }, queryParams: { type: "object", properties: { url: { type: "string", description: "x402 resource URL or /.well-known/x402 manifest URL to check" } }, required: ["url"] } }, required: ["type", "method"] } },
+          properties: { input: { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["GET"] }, queryParams: { type: "object", properties: props, required: Object.keys(query).slice(0, 1) } }, required: ["type", "method"] } },
         },
       },
     },
   };
+}
+
+// Verify -> work -> settle. Returns a Response.
+async function paid(req: Request, reqs: any, work: (payer: string) => Promise<unknown>) {
+  const hdr = req.headers.get("payment-signature") || req.headers.get("x-payment");
+  if (!hdr) return j(reqs, 402, { "PAYMENT-REQUIRED": b64(reqs) });
+  const payload = unb64(hdr);
+  if (!payload) return j({ ...reqs, error: "payment header is not base64 JSON" }, 402, { "PAYMENT-REQUIRED": b64(reqs) });
+  const accepted = reqs.accepts[0];
+  const ver = await facilitator("/verify", payload, accepted);
+  if (!ver.isValid) return j({ ...reqs, error: `payment invalid: ${ver.invalidReason || ver.error || ver.raw || ver.http}` }, 402, { "PAYMENT-REQUIRED": b64(reqs) });
+  const out = await work(ver.payer || "");
+  const st = await facilitator("/settle", payload, accepted);
+  if (!st.success) return j({ ...reqs, error: `settlement failed: ${st.errorReason || st.error || st.raw || st.http}` }, 402, { "PAYMENT-REQUIRED": b64(reqs) });
+  await fetch(`${SB}/rest/v1/paid_calls`, { method: "POST", headers: { ...DB, Prefer: "return=minimal" }, body: JSON.stringify({ payer: st.payer || ver.payer, target: reqs.resource.url, amount: accepted.amount, tx: st.transaction, network: st.network }) }).catch(() => {});
+  const pr = b64({ success: true, transaction: st.transaction, network: st.network, payer: st.payer || ver.payer });
+  return j(out, 200, { "PAYMENT-RESPONSE": pr, "X-PAYMENT-RESPONSE": pr });
 }
 
 async function facilitator(path: string, payload: any, reqs: any) {
@@ -203,6 +227,8 @@ Deno.serve(async (req) => {
       endpoints: {
         status: `${BASE}/status?host=api.example.com (free)`, badge: `${BASE}/badge?host=api.example.com (free, SVG)`,
         check: `${BASE}/check?url=<resource or /.well-known/x402 URL> (x402: $0.01 USDC on Base)`,
+        monitor: `${BASE}/monitor?host=<your host>&webhook=<https URL> (x402: $5 USDC on Base = 30 days of alerts)`,
+        feed: `${BASE}/feed (free: recent status changes)`,
         board: "https://pnelycri.github.io/x402-watch/",
       },
       source: "https://github.com/pnelycrI/x402-conformance-check", contact: "pnelycrimstl@gmail.com",
@@ -210,7 +236,7 @@ Deno.serve(async (req) => {
   }
 
   if (path === "/.well-known/x402") {
-    return j({ version: 1, x402Version: 2, name: "x402 Watch", resources: [`${BASE}/check?url=https%3A%2F%2Fapi.tickersfeed.net%2F.well-known%2Fx402`], contact: "pnelycrimstl@gmail.com" });
+    return j({ version: 1, x402Version: 2, name: "x402 Watch", resources: [`${BASE}/check?url=https%3A%2F%2Fapi.tickersfeed.net%2F.well-known%2Fx402`, `${BASE}/monitor?host=api.example.com`], contact: "pnelycrimstl@gmail.com" });
   }
 
   if (path === "/status") {
@@ -236,22 +262,34 @@ Deno.serve(async (req) => {
 
   if (path === "/check") {
     const target = u.searchParams.get("url") || "";
-    const resourceUrl = `${BASE}/check${u.search}`;
-    const reqs = requirements(resourceUrl);
-    const hdr = req.headers.get("payment-signature") || req.headers.get("x-payment");
-    if (!hdr) return j(reqs, 402, { "PAYMENT-REQUIRED": b64(reqs) });
-    if (!/^https?:\/\/[^/]+\.[^/]+/.test(target)) return j({ error: "pass ?url=<https resource or manifest URL>" }, 400);
-    const payload = unb64(hdr);
-    if (!payload) return j({ ...reqs, error: "payment header is not base64 JSON" }, 402, { "PAYMENT-REQUIRED": b64(reqs) });
-    const accepted = reqs.accepts[0];
-    const ver = await facilitator("/verify", payload, accepted);
-    if (!ver.isValid) return j({ ...reqs, error: `payment invalid: ${ver.invalidReason || ver.error || ver.raw || ver.http}` }, 402, { "PAYMENT-REQUIRED": b64(reqs) });
-    const report = await deepCheck(target);
-    const st = await facilitator("/settle", payload, accepted);
-    if (!st.success) return j({ ...reqs, error: `settlement failed: ${st.errorReason || st.error || st.raw || st.http}` }, 402, { "PAYMENT-REQUIRED": b64(reqs) });
-    fetch(`${SB}/rest/v1/paid_calls`, { method: "POST", headers: { ...DB, Prefer: "return=minimal" }, body: JSON.stringify({ payer: st.payer || ver.payer, target, amount: PRICE, tx: st.transaction, network: st.network }) }).catch(() => {});
-    const pr = b64({ success: true, transaction: st.transaction, network: st.network, payer: st.payer || ver.payer });
-    return j(report, 200, { "PAYMENT-RESPONSE": pr, "X-PAYMENT-RESPONSE": pr });
+    const reqs = requirements(`${BASE}/check${u.search}`);
+    if (target && !/^https?:\/\/[^/]+\.[^/]+/.test(target)) return j({ error: "pass ?url=<https resource or manifest URL>" }, 400);
+    if (!target && (req.headers.get("payment-signature") || req.headers.get("x-payment"))) return j({ error: "pass ?url=<https resource or manifest URL>" }, 400);
+    return await paid(req, reqs, () => deepCheck(target));
+  }
+
+  if (path === "/monitor") {
+    const host = (u.searchParams.get("host") || "").toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    const webhook = u.searchParams.get("webhook") || "";
+    const reqs = requirements(`${BASE}/monitor${u.search}`, "5000000", MON_DESC, { host: "api.example.com", webhook: "https://hooks.example.com/x402-alerts" },
+      { host: "api.example.com", monitoring: true, paidUntil: "2027-01-26T00:00:00Z", status: "pass", statusPage: `${BASE}/status?host=api.example.com`, badge: `${BASE}/badge?host=api.example.com` });
+    const hasPay = req.headers.get("payment-signature") || req.headers.get("x-payment");
+    if (hasPay && (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host) || (webhook && !/^https:\/\//.test(webhook)))) return j({ error: "pass ?host=<your api host>&webhook=<https URL> (webhook optional)" }, 400);
+    return await paid(req, reqs, async (payer) => {
+      const cur = await seller(host);
+      const until = new Date(Date.now() + 30 * 86400_000).toISOString();
+      if (!cur) {
+        await fetch(`${SB}/rest/v1/sellers`, { method: "POST", headers: { ...DB, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ host, sample_url: `https://${host}/`, source: "monitor" }) });
+      }
+      await fetch(`${SB}/rest/v1/monitors`, { method: "POST", headers: { ...DB, Prefer: "return=minimal" }, body: JSON.stringify({ host, target: host, webhook: webhook || null, payer, paid_until: until }) });
+      return { host, monitoring: true, paidUntil: until, webhook: webhook || null, status: cur?.status ?? "queued", statusPage: `${BASE}/status?host=${host}`, badge: `${BASE}/badge?host=${host}`,
+        note: cur ? "Alerts fire on every status change (pass/fail/down)." : "Host was not in the index; it is queued with its root URL. Reply to pnelycrimstl@gmail.com with your best sample resource and it will be set within a day." };
+    });
+  }
+
+  if (path === "/feed") {
+    const rows = await (await fetch(`${SB}/rest/v1/transitions?select=host,from_status,to_status,problem,payers,at&order=at.desc&limit=100`, { headers: DB })).json();
+    return j({ description: "Recent x402 status changes across all tracked sellers", items: rows });
   }
 
   return j({ error: "not found", see: BASE }, 404);
