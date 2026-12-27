@@ -2,7 +2,7 @@
 
 **Live conformance board for the x402 economy:** https://pnelycri.github.io/x402-watch/
 
-Every known x402 seller (about 3,500 hosts from public indexes) is probed around the clock, the way agents and indexes see it. An unpaid request must return a usable `402` challenge, and many don't. When that breaks, buyers never see a price and Bazaar-style indexes drop the route.
+Every known x402 seller (about 5,900 hosts: the public x402 payer index plus the full Coinbase CDP Bazaar and PayAI Bazaar catalogs) is probed around the clock, the way agents and indexes see it. An unpaid request must return a usable `402` challenge, and many don't. When that breaks, buyers never see a price and Bazaar-style indexes drop the route.
 
 ## Free
 
