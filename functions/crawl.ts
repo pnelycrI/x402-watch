@@ -52,18 +52,37 @@ async function probe(url: string): Promise<Res> {
       });
       const body = (await r.text()).slice(0, 20000);
       const ms = Date.now() - t0;
+      const ve = r.headers.get("x-vercel-error");
+      if (ve) return { status: "down", http: r.status, method: m, v: null, problem: `hosting offline: Vercel ${ve} (the 402 is Vercel's billing page, not x402)`, ms };
       if (r.status === 402) {
         const p = parse402(r.headers, body);
-        return { status: p.ok ? "pass" : "fail", http: 402, method: m, v: p.v, problem: p.problem, ms };
+        if (p.ok) return { status: "pass", http: 402, method: m, v: p.v, problem: p.problem, ms };
+        last = { status: "fail", http: 402, method: m, v: p.v, problem: p.problem, ms };
+        continue; // a bare 402 on GET may still be a valid challenge on POST
       }
       if (r.status === 200) return { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms };
       const st = [429, 502, 503, 504].includes(r.status) ? "down" : "fail";
-      last = { status: st, http: r.status, method: m, v: null, problem: `HTTP ${r.status} instead of 402`, ms };
+      if (last.http !== 402) last = { status: st, http: r.status, method: m, v: null, problem: `HTTP ${r.status} instead of 402`, ms };
     } catch (e) {
-      last = { status: "down", http: null, method: m, v: null, problem: String(e).slice(0, 120), ms: Date.now() - t0 };
+      if (last.http !== 402) last = { status: "down", http: null, method: m, v: null, problem: String(e).slice(0, 120), ms: Date.now() - t0 };
     }
   }
   return last;
+}
+
+// Arbiter for our own fails: many sellers validate the request body before payment, so an empty probe gets 400/415/422
+// while a real client with a body gets a 402. Coinbase's public validator replays the seller's Bazaar example input.
+async function cdp(url: string, method: string): Promise<{ valid: boolean; reason: string | null } | null> {
+  try {
+    const r = await fetch("https://api.cdp.coinbase.com/platform/v2/x402/validate", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({ resource: url, method }),
+    });
+    if (!r.ok) return null;
+    const d = await r.json();
+    const failed = (d.preflight || []).filter((c: any) => c.severity === "required" && c.passed === false).map((c: any) => `${c.check}: ${c.detail}`);
+    return { valid: !!d.valid, reason: failed[0] || d.simulation?.rejectionReason || null };
+  } catch { return null; }
 }
 
 async function pool<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
@@ -78,10 +97,21 @@ async function pool<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Prom
 Deno.serve(async (req) => {
   const u = new URL(req.url);
   const batch = Math.min(Number(u.searchParams.get("n") || 60), 150);
-  const q = `${SB}/rest/v1/sellers?select=host,sample_url,checks,passes&order=last_checked.asc.nullsfirst,payers.desc&limit=${batch}`;
+  const st = u.searchParams.get("status");
+  const q = `${SB}/rest/v1/sellers?select=host,sample_url,checks,passes,status,payers${st && /^[a-z]+$/.test(st) ? `&status=eq.${st}` : ""}&order=last_checked.asc.nullsfirst,payers.desc&limit=${batch}`;
   const due: any[] = await (await fetch(q, { headers: H })).json();
   const now = new Date().toISOString();
-  const results = await pool(due, 20, async (s) => ({ s, r: await probe(s.sample_url) }));
+  const TPL = /[{}]|\/:[A-Za-z]/;
+  const results = await pool(due, 20, async (s) => {
+    const r = await probe(s.sample_url);
+    if (r.status === "fail" && TPL.test(s.sample_url) && r.http !== 402) { r.status = "untestable"; r.problem = `listed sample is a route template (${r.problem})`; }
+    else if (r.status === "fail" && r.http !== 404) {
+      const c = await cdp(s.sample_url, r.method);
+      if (c?.valid) { r.status = "pass"; r.problem = `402 only with a valid request body (empty probe got HTTP ${r.http}); Coinbase validator: VALID`; }
+      else if (c?.reason) r.problem = `${r.problem}; Coinbase validator: ${String(c.reason).slice(0, 160)}`;
+    }
+    return { s, r };
+  });
   const checks = results.map(({ s, r }) => ({ host: s.host, url: s.sample_url, status: r.status, http: r.http, method: r.method, x402_version: r.v, problem: r.problem, ms: r.ms, checked_at: now }));
   await fetch(`${SB}/rest/v1/checks`, { method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify(checks) });
   const ok = (st: string) => st === "pass" || st === "free";
@@ -93,6 +123,19 @@ Deno.serve(async (req) => {
   // upsert per shape (last_pass present or not) so we never null an earlier last_pass
   for (const grp of [ups.filter((x: any) => x.last_pass), ups.filter((x: any) => !x.last_pass)]) {
     if (grp.length) await fetch(`${SB}/rest/v1/sellers?on_conflict=host`, { method: "POST", headers: { ...H, Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(grp) });
+  }
+  // transitions + webhook alerts (ignore first-ever check and flapping through "down")
+  const trans = results.filter(({ s, r }) => s.status && s.status !== "unknown" && s.status !== r.status)
+    .map(({ s, r }) => ({ host: s.host, from_status: s.status, to_status: r.status, problem: r.problem, payers: s.payers || 0, at: now }));
+  if (trans.length) {
+    await fetch(`${SB}/rest/v1/transitions`, { method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify(trans) });
+    const hosts = trans.map((t) => `"${t.host}"`).join(",");
+    const mons: any[] = await (await fetch(`${SB}/rest/v1/monitors?host=in.(${hosts})&paid_until=gt.${now}&select=host,webhook`, { headers: H })).json();
+    await Promise.all((Array.isArray(mons) ? mons : []).filter((m) => m.webhook).map((m) => {
+      const t = trans.find((x) => x.host === m.host)!;
+      return fetch(m.webhook, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({ source: "x402-watch", host: t.host, from: t.from_status, to: t.to_status, problem: t.problem, at: now, status: `https://legbdronbiaobhxhvgzg.supabase.co/functions/v1/api/status?host=${t.host}` }) }).catch(() => {});
+    }));
   }
   const tally: Record<string, number> = {};
   for (const { r } of results) tally[r.status] = (tally[r.status] || 0) + 1;
