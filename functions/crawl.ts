@@ -32,10 +32,9 @@ function parse402(headers: Headers, body: string): { ok: boolean; v: number | nu
     if (s.includes("siwx") || s.includes("sign-in-with-x")) return { ok: true, v, problem: "auth (SIWX)" };
     return { ok: false, v, problem: "402 challenge has no accepts[]" };
   }
-  const a = acc[0] || {};
-  const miss = ["scheme", "network", "payTo"].filter((k) => !a[k]);
-  if (!(a.amount || a.maxAmountRequired)) miss.push("amount");
-  if (miss.length) return { ok: false, v, problem: `accepts[0] missing ${miss.join(",")}` };
+  // a client pays with any one usable entry; extra rails (e.g. card plans without payTo) must not fail the challenge
+  const missing = (a: any) => { const m = ["scheme", "network", "payTo"].filter((k) => !a?.[k]); if (!(a?.amount || a?.maxAmountRequired)) m.push("amount"); return m; };
+  if (!acc.some((a: any) => missing(a).length === 0)) return { ok: false, v, problem: `accepts[0] missing ${missing(acc[0]).join(",")}` };
   if (v === null) return { ok: false, v, problem: "x402Version missing" };
   return { ok: true, v, problem: null };
 }
@@ -102,9 +101,11 @@ Deno.serve(async (req) => {
   const due: any[] = await (await fetch(q, { headers: H })).json();
   const now = new Date().toISOString();
   const TPL = /[{}]|\/:[A-Za-z]/;
+  const MCP = /\/mcp\/?(?:[?#].*)?$/;
   const results = await pool(due, 20, async (s) => {
     const r = await probe(s.sample_url);
     if (r.status === "fail" && TPL.test(s.sample_url) && r.http !== 402) { r.status = "untestable"; r.problem = `listed sample is a route template (${r.problem})`; }
+    else if (r.status === "fail" && MCP.test(s.sample_url) && [400, 405, 406, 415].includes(r.http)) { r.status = "untestable"; r.problem = `MCP tool endpoint: paid per JSON-RPC tool call, not testable with a bare HTTP probe (got HTTP ${r.http})`; }
     else if (r.status === "fail" && r.http !== 404) {
       const c = await cdp(s.sample_url, r.method);
       if (c?.valid) { r.status = "pass"; r.problem = `402 only with a valid request body (empty probe got HTTP ${r.http}); Coinbase validator: VALID`; }
