@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>x402 Watch: live conformance board for the x402 economy</title>
+<meta name="description" content="Every x402 seller, probed several times a day: does it still return a usable unpaid 402? Free status API and badges, plus $0.01 deep checks paid over x402.">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#222a33;--txt:#e6edf3;--mut:#8b98a5;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--free:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--free)}header{padding:28px 20px 8px;max-width:1150px;margin:auto}
+h1{margin:0 0 4px;font-size:26px}h1 span{color:var(--ok)}.sub{color:var(--mut);margin:0}
+main{max-width:1150px;margin:auto;padding:0 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.stat b{display:block;font-size:22px}.stat small{color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font:inherit}input{flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.h{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}td.p{color:var(--mut);font-size:12px;max-width:380px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.pass{background:#12361d;color:var(--ok)}.fail{background:#3d1416;color:var(--bad)}.down{background:#3a2a0b;color:var(--warn)}.free{background:#0f2747;color:var(--free)}.unknown,.untestable{background:#222;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:22px 0}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}pre{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>x402 <span>Watch</span></h1>
+  <p class="sub">Every known x402 seller, probed around the clock the way agents and indexes see it: an unpaid request must return a usable <code>402</code> challenge. Many don't, and their buyers never get a price.</p>
+</header>
+<main>
+  <div class="stats" id="stats"><div class="stat"><b>…</b><small>loading</small></div></div>
+
+  <div class="bar">
+    <input id="q" placeholder="Search a host, e.g. api.tickersfeed.net">
+    <select id="f"><option value="">All statuses</option><option value="pass">Passing</option><option value="fail">Failing</option><option value="down">Down</option><option value="free">Free</option><option value="unknown">Not yet checked</option></select>
+    <select id="s"><option value="payers">Most buyers (30d)</option><option value="calls">Most calls (30d)</option><option value="last_checked">Recently checked</option></select>
+  </div>
+  <table><thead><tr><th>Seller</th><th>Status</th><th>Buyers 30d</th><th>Conformance</th><th>Problem</th><th>Last check</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="sub" id="more" style="margin-top:8px"></p>
+
+  <div class="grid2">
+    <div class="box">
+      <h3 style="margin-top:0">Badge for your README or docs</h3>
+      <p class="sub">Shows live status and conformance uptime for your host. Free.</p>
+      <input id="bh" placeholder="your host, e.g. api.example.com" style="width:100%">
+      <p><img id="bimg" alt="" src=""></p>
+      <pre id="bcode">![x402](…/badge?host=api.example.com)</pre>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Deep check, paid over x402</h3>
+      <p class="sub">Checks a resource or a whole <code>/.well-known/x402</code> manifest (up to 80 routes) and returns per-route verdicts, fix hints, and Coinbase's Bazaar-validator verdict for failures. <b>$0.01 USDC on Base</b>, settled via the PayAI facilitator. No account or key: any x402 client works.</p>
+      <pre id="pcode">GET /check?url=https://api.example.com/.well-known/x402</pre>
+      <p class="sub">Prefer the CLI or CI? It's free and open source: <a href="https://github.com/pnelycrI/x402-conformance-check">x402-conformance-check</a> (GitHub Action included).</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 style="margin-top:0">What counts as passing</h3>
+    <p class="sub">We request the seller's listed resource with no payment (GET, then POST with an empty body). <b>Pass</b> means we got HTTP 402 carrying an x402 challenge (<code>PAYMENT-REQUIRED</code> header or JSON body) with <code>x402Version</code> and an <code>accepts[]</code> entry that has scheme, network, amount and payTo. <b>Fail</b> means a 4xx other than 402, or a malformed challenge. <b>Down</b> means timeouts, 429 or 5xx. <b>Free</b> means it answered 200. Seller list from public x402 indexes; buyer counts are 30-day unique payers. Spot a wrong result? <a href="https://github.com/pnelycrI/x402-watch/issues">Open an issue</a>.</p>
+  </div>
+</main>
+<footer>x402 Watch · data refreshes continuously · <a href="https://github.com/pnelycrI/x402-watch">source</a> · contact pnelycrimstl@gmail.com</footer>
+<script>
+const SB="https://legbdronbiaobhxhvgzg.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlZ2Jkcm9uYmlhb2JoeGh2Z3pnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzODY3MzgsImV4cCI6MjExMzk2MjczOH0.pYbvNnpg0huu4S7upYUneHPk-ObA0k9CVH5PYOOO-cU";
+const API=SB+"/functions/v1/api";
+const H={apikey:ANON,Authorization:"Bearer "+ANON};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=t=>{if(!t)return"never";const m=Math.round((Date.now()-new Date(t))/60000);return m<60?m+"m ago":m<1440?Math.round(m/60)+"h ago":Math.round(m/1440)+"d ago"};
+async function stats(){
+  const r=await fetch(SB+"/rest/v1/summary",{headers:H});const s=(await r.json())[0]||{};
+  const pct=s.checked?Math.round(100*s.passing/s.checked):0;
+  document.getElementById("stats").innerHTML=[
+    [s.sellers,"sellers tracked"],[s.checked,"checked so far"],[s.passing,"passing"],[s.failing,"failing"],[s.down,"down"],[pct+"%","pass rate"],[ago(s.last_checked),"last probe"]
+  ].map(([b,l])=>`<div class="stat"><b>${esc(b)}</b><small>${l}</small></div>`).join("");
+}
+let timer;
+async function load(){
+  const q=document.getElementById("q").value.trim().toLowerCase(), f=document.getElementById("f").value, s=document.getElementById("s").value;
+  let url=SB+"/rest/v1/sellers?select=host,status,payers,calls,checks,passes,problem,last_checked,sample_url&limit=200&order="+s+".desc.nullslast";
+  if(q)url+="&host=ilike.*"+encodeURIComponent(q)+"*";
+  if(f)url+="&status=eq."+f;
+  const r=await fetch(url,{headers:{...H,Prefer:"count=exact"}});const rows=await r.json();
+  const total=(r.headers.get("content-range")||"").split("/")[1];
+  document.getElementById("rows").innerHTML=rows.map(x=>`<tr><td class="h"><a href="${esc(API)}/status?host=${encodeURIComponent(x.host)}" target="_blank" rel="noopener">${esc(x.host)}</a></td><td><span class="pill ${esc(x.status)}">${esc(x.status)}</span></td><td>${x.payers??""}</td><td>${x.checks?Math.round(100*x.passes/x.checks)+"% of "+x.checks:"–"}</td><td class="p">${esc(x.problem||"")}</td><td>${ago(x.last_checked)}</td></tr>`).join("");
+  document.getElementById("more").textContent=total?`Showing ${rows.length} of ${total}.`:"";
+}
+function badge(){const h=document.getElementById("bh").value.trim().toLowerCase()||"api.tickersfeed.net";const u=API+"/badge?host="+encodeURIComponent(h);document.getElementById("bimg").src=u;document.getElementById("bcode").textContent=`[![x402](${u})](https://pnelycri.github.io/x402-watch/?q=${h})`;}
+document.getElementById("pcode").textContent="GET "+API+"/check?url=https://api.example.com/.well-known/x402";
+["q","f","s"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(load,250)}));
+document.getElementById("bh").addEventListener("input",badge);
+const qp=new URLSearchParams(location.search).get("q");if(qp)document.getElementById("q").value=qp;
+stats();load();badge();setInterval(stats,60000);
+</script>
+</body>
+</html>
