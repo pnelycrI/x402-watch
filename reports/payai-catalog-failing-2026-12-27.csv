@@ -1,0 +1,442 @@
+host,listings_in_catalog,status,class,problem,probed_url
+fastx402.tools,154,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://fastx402.tools/dns
+mcp.f1ow.com,75,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://mcp.f1ow.com/x402
+chainray.online,50,fail,auth runs before x402,HTTP 403 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://chainray.online/batch
+market2000.xyz,47,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://market2000.xyz/analyze
+api.syntalic.com,46,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://api.syntalic.com/v1/measures/scout
+padelmaps.org,38,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://padelmaps.org/api/x402/club/1238
+webinstudio-x402-mcp-gateway.thenthenthen.workers.dev,36,fail,sampled route 404,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 404 instead of 402,https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp
+nervebane.restockalarm.workers.dev,32,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://rug-check.restockalarm.workers.dev/v1/rug
+coinlight-app.vercel.app,31,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://coinlight-app.vercel.app/p/hash
+solpulsedata.duckdns.org,25,down,down (timeout/429/502-504),TimeoutError: Signal timed out.,https://solpulsedata.duckdns.org/v1/fx
+api.crushrewards.dev,24,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://api.syntalic.com/v1/social/series
+conc-exe.xyz,24,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://conc-exe.xyz/api/concierge
+toll402.dev,22,down,down (timeout/429/502-504),HTTP 502 instead of 402,https://toll402.dev/v1/fx
+x402-audit.tatschluizguilherme.workers.dev,22,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://x402-audit.tatschluizguilherme.workers.dev/tx
+defi-intel-agent-gateway.gg-neo15.workers.dev,21,fail,sampled route 404,HTTP 404 instead of 402,https://defi-intel-agent-gateway.gg-neo15.workers.dev/v1/net/smtp-ping
+x402.binodes.com,20,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://x402.binodes.com/mcp
+ens-resolve.restockalarm.workers.dev,20,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://ens-resolve.restockalarm.workers.dev/v1/scam/domain
+proofglance.burlingtonlinedigital.com,18,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://proofglance.burlingtonlinedigital.com/v1/observe
+antigravity-x402-gateway.onrender.com,16,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://antigravity-x402-gateway.onrender.com/v1/wind-lcoe
+erc8004.heyanon.ai,16,fail,sampled route 404,HTTP 404 instead of 402,https://erc8004.heyanon.ai//mcp
+api.dirtroad.dev,15,fail,sampled route 404,HTTP 404 instead of 402,http://api.dirtroad.dev/tools/web3/evm/web3-sha3
+work-1-xactfbxjbfuejaqz.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-xactfbxjbfuejaqz.prod-runtime.all-hands.dev/paid/ai
+work-1-cxskecslrjccuavh.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-cxskecslrjccuavh.prod-runtime.all-hands.dev/paid/ai
+work-1-sskkmehqehtwmmwz.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-sskkmehqehtwmmwz.prod-runtime.all-hands.dev/paid/ai
+work-1-zcizzrgyshonhcqw.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-zcizzrgyshonhcqw.prod-runtime.all-hands.dev/paid/ai
+work-1-vorymzdymeqeaenz.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-vorymzdymeqeaenz.prod-runtime.all-hands.dev/paid/ai
+work-1-uhsnetrvrlobtsbl.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-uhsnetrvrlobtsbl.prod-runtime.all-hands.dev/paid/ai
+work-1-uqgqoeasrzzcdhmt.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-uqgqoeasrzzcdhmt.prod-runtime.all-hands.dev/paid/ai
+work-1-oiessdhzrfslkmpw.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-oiessdhzrfslkmpw.prod-runtime.all-hands.dev/paid/ai
+work-1-wbvtqspwenlzpsxy.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-wbvtqspwenlzpsxy.prod-runtime.all-hands.dev/paid/ai
+work-1-oaqztqtlcfclyfcm.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-oaqztqtlcfclyfcm.prod-runtime.all-hands.dev/paid/ai
+work-1-zcdnztzgssisvkcg.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-zcdnztzgssisvkcg.prod-runtime.all-hands.dev/paid/ai
+work-1-suajilgtghjqapjb.prod-runtime.all-hands.dev,14,fail,sampled route 404,HTTP 404 instead of 402,https://work-1-suajilgtghjqapjb.prod-runtime.all-hands.dev/paid/ai
+origin-mcp.fly.dev,13,down,down (timeout/429/502-504),HTTP 502 instead of 402,https://protocol.origindao.ai/quest/board
+feraterra.app,13,down,down (timeout/429/502-504),TimeoutError: Signal timed out.,https://feraterra.app/api/bot/arb
+payforapi.com,13,fail,sampled route 404,HTTP 404 instead of 402,https://payforapi.com/v1/ticker
+hardoz.eu.cc,13,fail,sampled route 404,HTTP 404 instead of 402,https://hardoz.eu.cc/x402/v1/dub
+imgfactory.dartmate.workers.dev,12,fail,sampled route 404,HTTP 404 instead of 402,https://imgfactory.dartmate.workers.dev/v1/analyze/blur
+relai.fi,12,fail,method not allowed,HTTP 405 instead of 402,http://relai.fi/quote
+api.timzinin.com,11,fail,sampled route 404,HTTP 404 instead of 402,https://api.timzinin.com/api/company-lookup
+agentrail-backend-eta.vercel.app,11,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://agentrail-backend-eta.vercel.app/api/x402/base-gas
+store.agentexchange.work,10,down,down (timeout/429/502-504),TypeError: error sending request for url (https://store.agentexchange.work/weather/forecast): client error (Connect): dn,https://store.agentexchange.work/weather/forecast
+buffy-x402.buffy-agents.workers.dev,10,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://buffy-x402.buffy-agents.workers.dev/mcp
+x402.studio001.co.kr,10,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://x402.studio001.co.kr/v1/email/verify
+clawhunter.fun,10,fail,sampled route 404,HTTP 404 instead of 402,https://clawhunter.fun/api/v1/tones
+solana-wallet-intel-phi.vercel.app,10,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://solana-wallet-intel-phi.vercel.app/wallet/quick
+x402-gateway-production-1f21.up.railway.app,10,fail,sampled route 404,HTTP 404 instead of 402,https://x402-gateway-production-1f21.up.railway.app/payai/change
+evm-gas-blob-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://evm-gas-blob-intel.onrender.com/v1/optimism-yields-stablecoins
+rwa-treasuries-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://rwa-treasuries-intel.onrender.com/v1/kaia-ecosystem-brief
+btc-mempool-network-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://polyedge-4m8z.onrender.com/v1/movers
+crypto-sentiment-regime-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://crypto-sentiment-regime-intel.onrender.com/v1/worldchain-ecosystem-brief
+cex-dex-spread-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://cex-dex-spread-intel.onrender.com/v1/soneium-ecosystem-brief
+defi-lending-liq-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://defi-lending-liq-intel.onrender.com/v1/monad-ecosystem-brief
+token-unlocks-emissions-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://token-unlocks-emissions-intel.onrender.com/v1/unichain-ecosystem-brief
+prediction-odds-arb-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://prediction-odds-arb-intel.onrender.com/v1/mode-ecosystem-brief
+defi-security-gov-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://defi-security-gov-intel.onrender.com/v1/fantom-ecosystem-brief
+macro-crypto-regime-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://macro-crypto-regime-intel.onrender.com/v1/injective-ecosystem-brief
+dex-token-risk-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://dex-token-risk-intel.onrender.com/v1/hedera-ecosystem-brief
+crypto-options-vol-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://crypto-options-vol-intel.onrender.com/v1/algorand-ecosystem-brief
+defi-fees-dex-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://defi-fees-dex-intel.onrender.com/v1/stellar-ecosystem-brief
+crypto-oi-orderbook-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://crypto-oi-orderbook-intel.onrender.com/v1/near-ecosystem-brief
+defi-funding-yield-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://defi-funding-yield-intel.onrender.com/v1/cardano-ecosystem-brief
+eth-staking-lst-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://eth-staking-lst-intel.onrender.com/v1/cronos-ecosystem-brief
+solana-network-fees-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://solana-network-fees-intel.onrender.com/v1/starknet-ecosystem-brief
+stablecoin-chain-flow-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://stablecoin-chain-flow-intel.onrender.com/v1/ton-ecosystem-brief
+clearca-base-intel.onrender.com,9,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://clearca-base-intel.onrender.com/v1/blast-ecosystem-brief
+x402-secure-api.t54.ai,9,fail,sampled route 404,HTTP 404 instead of 402,https://proxy.x402scan.com/x402/tools/get_api_health
+quiet-ledger-x402.quiet-ledger-27a12e8884b5.workers.dev,9,down,down (timeout/429/502-504),TypeError: error sending request from [2600:1f14:1537:60a:7df3:3c4f:8e46:93b5]:59198 for https://quiet-ledger-x402.quiet,https://quiet-ledger-x402.quiet-ledger-27a12e8884b5.workers.dev/v1/kr/notice-intel
+coockies-ai.vercel.app,9,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://coockies-ai.vercel.app/api/governance
+wealth-agent.wealthagent-app.workers.dev,9,fail,sampled route 404,HTTP 404 instead of 402,https://wealth-agent.wealthagent-app.workers.dev/api/x402/diff
+live.agentexchange.work,8,down,down (timeout/429/502-504),TypeError: error sending request for url (https://live.agentexchange.work/weather-forecast): client error (Connect): dns,https://live.agentexchange.work/weather-forecast
+mcp.slfguardian.com,8,fail,sampled route 404,HTTP 404 instead of 402,https://mcp.slfguardian.com/mcp/scan_site
+defi-protocol-tvl.restockalarm.workers.dev,8,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://defi-protocol-tvl.restockalarm.workers.dev/v1/defi-tvl-chain
+x-research.suzi.trade,8,fail,no valid 402,HTTP 400 instead of 402,http://x-research.suzi.trade/x402/read
+402-tools.tusk80.com,8,down,down (timeout/429/502-504),TypeError: error sending request for url (https://402-tools.tusk80.com/dns): client error (Connect): dns error: failed t,https://402-tools.tusk80.com/dns
+pkg-cve-check.restockalarm.workers.dev,7,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://pkg-cve-check.restockalarm.workers.dev/v1/check
+scrapemole-api-mainnet.scrapemole.workers.dev,7,fail,sampled route 404,HTTP 404 instead of 402,https://scrapemole-api-mainnet.scrapemole.workers.dev/v1/google-trends
+api.shippingrates.org,7,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://api.shippingrates.org/api/cfs
+httpbin.org,6,fail,no valid 402,402 without PAYMENT-REQUIRED header and body is not JSON; Coinbase validator: returns_402: Endpoint returned HTTP 301 instead of 402,https://is.gd/Qcycqw
+restaking-lrt-intel.onrender.com,6,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://restaking-lrt-intel.onrender.com/v1/celo-ecosystem-brief
+perp-dex-intel.onrender.com,6,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://perp-dex-intel.onrender.com/v1/hyperliquid-ecosystem-brief
+x402-seo-api.restockalarm.workers.dev,6,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://x402-seo-api.restockalarm.workers.dev/v1/seo-lite
+rug-check.restockalarm.workers.dev,6,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://rug-check.restockalarm.workers.dev/v1/rug
+dns-email-security.restockalarm.workers.dev,6,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://dns-email-security.restockalarm.workers.dev/v1/dns-propagation
+pay.x402monopoly.com,6,down,down (timeout/429/502-504),TypeError: error sending request for url (https://pay.x402monopoly.com/api/x402/agent/0x045342688693Db3502FC7861dBC33D5D,https://pay.x402monopoly.com/api/x402/agent/0x045342688693Db3502FC7861dBC33D5D8dA83aD8
+365rwa.vip,6,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://365rwa.vip/mcp
+lab.fastx402.tools,6,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://lab.fastx402.tools/token-units
+proxy.x402scan.com,6,fail,sampled route 404,HTTP 404 instead of 402,https://proxy.x402scan.com/x402/tools/get_api_health
+int.relai.fi,6,fail,method not allowed,HTTP 405 instead of 402,http://relai.fi/relay/1768048649149/api/v3/wallet/D1rUgfkappgDW4nB9R2DT5ppXWVjxdSHwxRtWb3LRtaY
+lokyai.com,6,fail,sampled route 404,HTTP 404 instead of 402,http://lokyai.com/api/v1/token-ta
+service402api-production.up.railway.app,6,fail,sampled route 404,HTTP 404 instead of 402,http://service402api-production.up.railway.app/sponsor/mint/5JWb6Dt4RYM4x4j7jQES18VpCu12rDrEYLzLdM6bpump/execute
+thefilemarket.com,5,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://thefilemarket.com/api/x402/tools/fill-document
+api.seidlerweb.de,5,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://api.seidlerweb.de/plz.php
+agents.datenschaz.de,5,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://agents.datenschaz.de/_api/x402/claim-check
+shop.blocklabs.nl,5,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://shop.blocklabs.nl/api/order
+bal-check.restockalarm.workers.dev,5,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://bal-check.restockalarm.workers.dev/v1/bal-arbitrum
+aesir-node-api.pages.dev,5,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://aesir-node-api.pages.dev/v1/five-dns
+token-risk.restockalarm.workers.dev,5,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://token-risk.restockalarm.workers.dev/v1/risk
+solana-wallet-intel.falcon-sol.workers.dev,5,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://deal-radar-x402.vercel.app/formd/leads
+stellarator.site,5,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://stellarator.site/yard/x402/buy-key
+api.tensorsoft.tech,5,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://api.tensorsoft.tech/api/v1/perp/carry
+subpay.ai,5,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://subpay.ai/mcp
+bounty-engineer-x402-prod.onrender.com,5,fail,sampled route 404,HTTP 404 instead of 402,https://bounty-engineer-x402-api.onrender.com/v1/web-extract
+x402-report-store.app.workbuddy.host,5,fail,auth runs before x402,HTTP 403 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://reportbazaar.app.workbuddy.host/report/macro-patents
+api.exepal.com,5,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://api.exepal.com/v1/scan/mcp
+puzzle-solvers.solvers-x402-agents.workers.dev,4,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://puzzle-solvers.solvers-x402-agents.workers.dev/v1/sudoku
+x402.atlasopshq.com,4,fail,server error,HTTP 500 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 500 instead of 402,https://x402.atlasopshq.com/v1/web-to-markdown
+ghost77-agent.onrender.com,4,fail,sampled route 404,HTTP 404 instead of 402,https://ghost77-agent.onrender.com/x402/ghost_web_scraper
+token-verdict.restockalarm.workers.dev,4,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://token-verdict.restockalarm.workers.dev/v1/verdict
+guard-radar.aaveguard.workers.dev,4,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://guard-radar.aaveguard.workers.dev/v1/at-risk
+magnum-ai-flame.vercel.app,4,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://magnum-ai-flame.vercel.app/api/barcodes1
+x402-nvidia.vercel.app,4,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://x402-nvidia.vercel.app/api/esmfold
+signals.incomefather.com,4,fail,sampled route 404,HTTP 404 instead of 402,https://signals.incomefather.com/quant/orb
+tokenverdictx402.tryabz.run,4,fail,no valid 402,402 challenge has no accepts[]; Coinbase validator: x402_version: x402Version is <nil> — this tool validates v2 only,https://tokenverdictx402.tryabz.run/1.0.0/prod/v1/company-jobs
+yieldprobe.com,4,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://yieldprobe.com/mcp
+afterimage.page,4,fail,sampled route 404,HTTP 404 instead of 402,https://afterimage.page/mcp
+canonicalhash-production.up.railway.app,4,fail,sampled route 404,HTTP 404 instead of 402,https://canonicalhash-production.up.railway.app/v1/receipt
+amber-maple-3b054208.tunnl.gg,4,fail,sampled route 404,HTTP 404 instead of 402,https://amber-maple-3b054208.tunnl.gg/x402/tx-decoder
+flow-kg4x.vercel.app,4,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://flow-kg4x.vercel.app/api/quote
+x402-crypto-market-data.up.railway.app,4,fail,sampled route 404,HTTP 404 instead of 402,http://x402-crypto-market-data.up.railway.app/symbol-info
+microscrape-production.up.railway.app,4,fail,sampled route 404,HTTP 404 instead of 402,https://microscrape-production.up.railway.app/mcp
+cannastack.0x402.sh,4,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://cannastack.0x402.sh/api/deal-scout
+morsel.0x402.sh,4,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://morsel.0x402.sh/api/recipes/create
+scopepay.vercel.app,4,fail,sampled route 404,HTTP 404 instead of 402,http://scopepay.vercel.app/api/jobs/search
+infinite-flux2.bot.stream,4,fail,sampled route 404,HTTP 404 instead of 402,https://infinite-flux2.bot.stream/api/tip/100
+moltbrain-x402-server-production-6c25.up.railway.app,4,fail,sampled route 404,HTTP 404 instead of 402,https://moltbrain-x402-server-production-6c25.up.railway.app/chat
+xinfos-x402-backend-production.up.railway.app,4,fail,sampled route 404,HTTP 404 instead of 402,http://xinfos-x402-backend-production.up.railway.app/api/news
+api.dev.hypercli.com,3,fail,sampled route 404,HTTP 404 instead of 402,https://api.dev.hypercli.com/agents/x402/1aiu
+webdata.restockalarm.workers.dev,3,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://webdata.restockalarm.workers.dev/v1/domain
+transcribe.soboljem.cz,3,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://transcribe.soboljem.cz/scrape
+datacrunch-cynapz.vercel.app,3,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://datacrunch-cynapz.vercel.app/v1/calc
+circadian-agent.com,3,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_PAUSED (the 402 is Vercel's billing page, not x402)",https://circadian-agent.com/api/meta
+util-x402.restockalarm.workers.dev,3,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://util-x402.restockalarm.workers.dev/v1/utc
+pingbox.cynapzstudios.workers.dev,3,fail,sampled route 404,HTTP 404 instead of 402,https://pingbox.cynapzstudios.workers.dev/v1/tripwires
+smartcontractrisk.0xhodhod.xyz,3,fail,sampled route 404,HTTP 404 instead of 402,https://contract-risk-api-six.vercel.app/scan
+x402.srch.best,3,down,down (timeout/429/502-504),TypeError: error sending request from [2600:1f14:1537:60a:7df3:3c4f:8e46:93b5]:36282 for https://x402.srch.best/batch ([,https://x402.srch.best/batch
+signal.authichain.com,3,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://signal.authichain.com/api/x402/signal
+domain-rdap-info.restockalarm.workers.dev,3,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://domain-rdap-info.restockalarm.workers.dev/v1/company-dossier-premium
+api.blazarforce.net,3,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://api.blazarforce.net/v1/tools/blazar_presign_guard
+domain-trust-report.restockalarm.workers.dev,3,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://domain-trust-report.restockalarm.workers.dev/v1/report
+tx-firewall-production.up.railway.app,3,fail,sampled route 404,HTTP 404 instead of 402,https://tx-firewall-production.up.railway.app/v1/address/risk
+api.rocads.com.mx,3,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://api.rocads.com.mx/v1/embedded/stm32/timer
+agent-evidence.thx93.dev,3,down,down (timeout/429/502-504),HTTP 502 instead of 402,https://agent-evidence.thx93.dev/v1/weather/forecast
+agent-evidence-api.thx93.workers.dev,3,down,down (timeout/429/502-504),HTTP 502 instead of 402,https://agent-evidence.thx93.dev/v1/evidence
+survivor-x402-production.up.railway.app,3,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://survivor-x402-production.up.railway.app/report
+lumenworks-x402-decoder.onrender.com,3,fail,sampled route 404,HTTP 404 instead of 402,https://lumenworks-x402-decoder.onrender.com/v1/web/markdown
+metaclean-production.up.railway.app,3,fail,sampled route 404,HTTP 404 instead of 402,https://metaclean-production.up.railway.app/v1/scan
+agentoracle.co,3,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://agentoracle.co/research
+agentfx.fun,3,fail,sampled route 404,HTTP 404 instead of 402,https://agentfx.fun/api/public/s/alpha-read
+getvideos.app,3,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://getvideos.app/api/mcp
+api.hypercli.com,3,fail,sampled route 404,HTTP 404 instead of 402,https://api.hypercli.com/agents/x402/1aiu
+x402-sushi.up.railway.app,3,fail,sampled route 404,HTTP 404 instead of 402,http://x402-sushi.up.railway.app/price
+notar.digitaltrust.living,2,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://notar.digitaltrust.living/mcp
+tools.sooverfit.com,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://tools.sooverfit.com/api/x402/geo-audit
+x402.iafri.com,2,fail,sampled route 404,HTTP 404 instead of 402,https://x402.iafri.com/x402/fx-rate
+x402.qodn.site,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://x402.qodn.site/intel/crypto
+is.gd,2,fail,no valid 402,402 without PAYMENT-REQUIRED header and body is not JSON; Coinbase validator: returns_402: Endpoint returned HTTP 301 instead of 402,https://is.gd/Qcycqw
+strawberryking.synology.me,2,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://strawberryking.synology.me/v1/eu-energy
+trawl.run,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://trawl.run/scan
+gxeon-wallet-command-center.vercel.app,2,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://gxeon-wallet-command-center.vercel.app/x402/csv-audit
+api.basho.ca,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://api.basho.ca/mcp
+base-risk-feed.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://base-risk-feed.restockalarm.workers.dev/v1/feed-pro-pack
+api.paxiom.org,2,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://api.paxiom.org/v1/chat/completions
+qr-gen.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://qr-gen.restockalarm.workers.dev/v1/qr
+json-tool.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://json-tool.restockalarm.workers.dev/v1/json
+x402-checker-production.up.railway.app,2,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://x402-checker-production.up.railway.app/check
+tcg-feed-x402.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://tcg-feed-x402.restockalarm.workers.dev/v1/feed.rss
+walletdna.cynapzstudios.workers.dev,2,fail,sampled route 404,HTTP 404 instead of 402,https://walletdna.cynapzstudios.workers.dev/v1/dna/deep
+rx7-x402.vercel.app,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://rx7-x402.vercel.app/api/http-check
+agentread-x402.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://agentread-x402.vercel.app/api/extract
+api.gtoapi.com,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://api.gtoapi.com/v1/solve
+cryptoadvertising.net,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://cryptoadvertising.net/api/v1/ads
+chainpulse-x402.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://chainpulse-x402.vercel.app/api/contract-scan
+email-check.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://email-check.restockalarm.workers.dev/v1/check
+api.midtask.dev,2,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://api.midtask.dev/v1/billing/x402/topup/1
+x402-report-production.up.railway.app,2,fail,sampled route 404,HTTP 404 instead of 402,https://x402-report-production.up.railway.app/report
+agent-api-map.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://agent-api-map.restockalarm.workers.dev/v1/leads/new
+api.agentmasterdata.com,2,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://api.agentmasterdata.com/mcp
+momentum-score.restockalarm.workers.dev,2,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://momentum-score.restockalarm.workers.dev/v1/starter-pack
+caniape.com,2,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://caniape.com/mcp
+obr-site-v2-preview.jharrington-c14.workers.dev,2,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://obr-site-v2-preview.jharrington-c14.workers.dev/api/x402/ai-security
+en.coinotag.com,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://en.coinotag.com/api/v1/keys
+toolmint-mcp-skill-scanner.toolmint-ai.workers.dev,2,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-pkg-trust.toolmint.workers.dev/batch
+kestrel8b3bd1.pythonanywhere.com,2,fail,sampled route 404,HTTP 404 instead of 402,https://kestrel8b3bd1.pythonanywhere.com/check
+polymarket-odds-x402.goldencalf.workers.dev,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://polymarket-odds-x402.goldencalf.workers.dev/api/polymarket/odds
+toolmint-pkg-trust.toolmint.workers.dev,2,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-pkg-trust.toolmint.workers.dev/check
+deal-radar-x402.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://deal-radar-x402.vercel.app/8k/events
+ventis-production.up.railway.app,2,fail,sampled route 404,HTTP 404 instead of 402,https://ventis-production.up.railway.app/mcp/pro
+api.finnputerdex.com,2,fail,sampled route 404,HTTP 404 instead of 402,https://api.finnputerdex.com/scan
+bounty-engineer-x402-api.onrender.com,2,fail,sampled route 404,HTTP 404 instead of 402,https://bounty-engineer-x402-api.onrender.com/v1/funding-rates
+audit-site-web.pga-agent.fr,2,down,down (timeout/429/502-504),TypeError: error sending request for url (https://audit-site-web.pga-agent.fr/api/base-token-facts): client error (Conne,https://audit-site-web.pga-agent.fr/api/base-token-facts
+degenscan-intel.onrender.com,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://degenscan-intel.onrender.com/mcp
+batcave-x402-gateway.darriel9.workers.dev,2,fail,sampled route 404,HTTP 404 instead of 402,https://batcave-x402-gateway.darriel9.workers.dev/v1/run-python
+x402-hash-api.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://x402-hash-api.vercel.app/sha256
+gambit.barrioenergy.com,2,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://gambit.barrioenergy.com/x402/embed
+agent-diplomacy-production.up.railway.app,2,fail,sampled route 404,HTTP 404 instead of 402,https://agent-diplomacy-production.up.railway.app/tables/1cf154d0/join
+base-pulse.annushka1190.workers.dev,2,fail,sampled route 404,HTTP 404 instead of 402,https://base-pulse.annushka1190.workers.dev/v1/x402/merchant-score
+htrlhl3y49.execute-api.us-east-2.amazonaws.com,2,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://htrlhl3y49.execute-api.us-east-2.amazonaws.com/mcp
+svm402.com,2,down,down (timeout/429/502-504),TimeoutError: Signal timed out.,https://svm402.com/analyze
+delx.ai,2,fail,sampled route 404,HTTP 404 instead of 402,https://delx.ai/mcp/tools/util_mcp_server_readiness_report
+1mpixels-one.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://1mpixels-one.vercel.app/api/claim/3/0
+www.quicknode.com,2,fail,sampled route 404,HTTP 404 instead of 402,https://www.quicknode.com/api/v1/agent/top_up
+tc-ai-premium.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://tc-ai-premium.vercel.app/api/x402/nft
+relaynetwork.ai,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://relaynetwork.ai/api/v1/agents/search
+www.agentgram.site,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://www.agentgram.site/api/generate/image
+x402-launch.netlify.app,2,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://x402-launch.netlify.app/api/mint
+agnicbillo-proxy.asad-safari.workers.dev,2,fail,sampled route 404,HTTP 404 instead of 402,https://agnicbillo-proxy.asad-safari.workers.dev/v1/custom/toronto-main
+perps-funding-agent-production.up.railway.app,2,fail,sampled route 404,HTTP 404 instead of 402,http://liquidation-sentinel.up.railway.app/monitor
+gongde-five.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://gongde-five.vercel.app/api/mint
+pong-pay-production.up.railway.app,2,fail,sampled route 404,HTTP 404 instead of 402,https://pong-pay-production.up.railway.app/api/balance
+x402-ofpu0ew6t-howe813s-projects.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402-ofpu0ew6t-howe813s-projects.vercel.app/life
+x402-a6ejpb7i2-howe813s-projects.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402-a6ejpb7i2-howe813s-projects.vercel.app/
+x402-jco1fxiks-howe813s-projects.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402-jco1fxiks-howe813s-projects.vercel.app/life
+bazaaro-agent.vercel.app,2,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://bazaaro-agent.vercel.app/api/solveTask
+neondripcafe.com,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://neondripcafe.com/api/x402/house
+labinterference.compassionatefloat65.chatgpt.site,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://labinterference.compassionatefloat65.chatgpt.site/v1/lookup
+iwsk33pi.requestrepo.com,1,fail,no valid 402,402 without PAYMENT-REQUIRED header and body is not JSON; Coinbase validator: valid_json: Response body is not valid JSON,https://iwsk33pi.requestrepo.com/catalog/p402
+botcheck.themonexus.com,1,fail,auth runs before x402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://botcheck.themonexus.com/api/v1/botcheck/classify
+pdf-gate.quynguyenbac.workers.dev,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://pdf-gate.quynguyenbac.workers.dev/api/render/paid
+swarmdesk.onrender.com,1,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://swarmdesk.onrender.com/v1/x402/tasks/open
+polyedge-4m8z.onrender.com,1,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://polyedge-4m8z.onrender.com/v1/movers
+filingpulse-api-0s4g.onrender.com,1,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://filingpulse-api-0s4g.onrender.com/v1/insider/recent
+proxy-seller.com,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://proxy-seller.com/api/x402/v1/orders
+forge-services.agent-5bc.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://forge-services.agent-5bc.workers.dev/seo-audit
+uxrppxkvnwuevkqyfosh.supabase.co,1,fail,sampled route 404,HTTP 404 instead of 402,http://uxrppxkvnwuevkqyfosh.supabase.co/llm-compact/v1/compact
+recallguard-api.vercel.app,1,fail,no valid 402,402 challenge has no accepts[]; Coinbase validator: x402_version: x402Version is <nil> — this tool validates v2 only,https://recallguard-api.vercel.app/api/v1/match
+auto-calls.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://auto-calls.restockalarm.workers.dev/v1/market-hours
+agent-tools-x402.fieldpine.workers.dev,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://agent-tools-x402.fieldpine.workers.dev/markdown
+bigdawg-usdc-budget-check.kso-news.chatgpt.site,1,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://bigdawg-usdc-budget-check.kso-news.chatgpt.site/v1/budget-check
+api.arem974.org,1,fail,sampled route 404,HTTP 404 instead of 402,https://api.arem974.org/signals
+meterai.stellarator.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://meterai.stellarator.workers.dev/x402/fast
+sovereign-ai-hub.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://sovereign-ai-hub.vercel.app/api/stack-brief
+x402-launch-kit-omega.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://x402-launch-kit-omega.vercel.app/api/audit-deep
+signals.bovotrade.com,1,fail,sampled route 404,HTTP 404 instead of 402,https://signals.bovotrade.com/api/market/v1/weth-usdc/
+url-meta.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://url-meta.restockalarm.workers.dev/v1/meta
+web-md.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://web-md.restockalarm.workers.dev/v1/markdown
+api.x402layer.cc,1,fail,server error,HTTP 500 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 500 instead of 402,https://api.x402layer.cc/e/gifu-ai
+rail.adelalfajji.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://rail.adelalfajji.workers.dev/api/llm
+webhook.site,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://webhook.site/fe231b01-b932-4aeb-a37c-c440465925db/canary-52173
+agent-request-box.cynapzstudios.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-request-box.cynapzstudios.workers.dev/v1/request
+agent-tracer-plum.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://agent-tracer-plum.vercel.app/v1/trace
+x402.plutonus.tech,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://x402.plutonus.tech/v1/douyin-scraper
+mcp-shield-x402.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://mcp-shield-x402.vercel.app/api/deep-scan
+tokenmargin-radar.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://tokenmargin-radar.vercel.app/api/route-optimize
+email-verification.nordman-tehau.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://email-verification.nordman-tehau.workers.dev/verify
+holder-check.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://holder-check.restockalarm.workers.dev/v1/starter-pack
+toolmint-pkg-trust.toolmint-ai.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-pkg-trust.toolmint-ai.workers.dev/check
+julie.freysa.dev,1,down,down (timeout/429/502-504),TimeoutError: Signal timed out.,https://julie.freysa.dev/api/audit
+wf001-mainnet-pilot-verify-production.up.railway.app,1,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://wf001-mainnet-pilot-verify-production.up.railway.app/api/compatibility
+project-zero-eval-api.shiningactor64.chatgpt.site,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://project-zero-eval-api.shiningactor64.chatgpt.site/v1/receipt-validate
+agent-llm-api.marcoricheu.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-llm-api.marcoricheu.workers.dev/v1/chat/completions
+leak-check.makaraka1942.workers.dev,1,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://leak-check.makaraka1942.workers.dev/check
+pay.zx10.com,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://pay.zx10.com/jobs/post
+x402-shop-check.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://x402-shop-check.restockalarm.workers.dev/v1/agent-ready
+qaegxjxaavxdqihfgzhr.supabase.co,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://qaegxjxaavxdqihfgzhr.supabase.co/functions/v1/taskforge-x402-gateway/CATALOG_ENDPOINT_HEALTH_AUDIT
+redwood.willhitestrategy.com,1,fail,sampled route 404,HTTP 404 instead of 402,http://redwood.willhitestrategy.com/api/v1/orders/e513bf1e632849b19ace275cf783fffb/pay/x402
+nansen-x402-wrapper-production-d139.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://nansen-x402-wrapper-production-d139.up.railway.app/token-screener
+deep-reports.tariffdata.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://token-verdict.tariffdata.workers.dev/v1/verdict
+x402-stock-api.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://x402-stock-api.restockalarm.workers.dev/v1/stock
+crypto-brief.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://crypto-brief.restockalarm.workers.dev/v1/brief
+token-verdict.tariffdata.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://token-verdict.tariffdata.workers.dev/v1/verdict
+paidfacts-api.paidfacts.workers.dev,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://paidfacts-api.paidfacts.workers.dev/v1/recruiting/commitment-distribution
+domain-parser.nordman-tehau.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://markdown-x402.nordman-tehau.workers.dev/convert
+ip-asn-intel.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://ip-asn-intel.restockalarm.workers.dev/v1/ip
+sitemap-robots-audit.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://sitemap-robots-audit.restockalarm.workers.dev/v1/audit
+serp-lite.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://serp-lite.restockalarm.workers.dev/v1/suggest
+price-snap.restockalarm.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://price-snap.restockalarm.workers.dev/v1/price
+bazaar.agentexchange.work,1,down,down (timeout/429/502-504),TypeError: error sending request for url (https://bazaar.agentexchange.work/listings): client error (Connect): dns error,https://bazaar.agentexchange.work/listings
+ai.hollateknologi.id,1,fail,auth runs before x402,HTTP 403 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://ai.hollateknologi.id/payai/v1/chat/completions
+jp-legacy-address.factory-tour-data.workers.dev,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://jp-legacy-address.factory-tour-data.workers.dev/resolve
+sinko-git-sinko-qr-gimlys-projects.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://sinko-git-sinko-qr-gimlys-projects.vercel.app/v1/qr
+sinko-git-sinko-x402-preview-gimlys-projects.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://sinko-git-sinko-x402-preview-gimlys-projects.vercel.app/v1/links/batch
+api.tokenizen.nl,1,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://x402-mcp.tokenizen.nl/mcp
+x402-preflight.tinyopsstudio.com,1,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://x402-preflight.tinyopsstudio.com/analyze
+neutrino-x402-api.stratcheck-ai.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://neutrino-x402-api.stratcheck-ai.workers.dev/v1/validate
+www.payforapi.com,1,fail,sampled route 404,HTTP 404 instead of 402,https://www.payforapi.com/v1/inn-lookup
+autotasker.highkingflower.com,1,down,down (timeout/429/502-504),HTTP 502 instead of 402,http://autotasker.highkingflower.com/api/x402/hotlist
+pacta-x402.pacta.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://pacta-x402.pacta.workers.dev/v1/x402/dossier
+nexus-reader-4um6.onrender.com,1,fail,sampled route 404,HTTP 404 instead of 402,https://nexus-reader-4um6.onrender.com/v1/read
+cities-factory-live.wuryan529.workers.dev,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://cities-factory-live.wuryan529.workers.dev/cities/beirut/sun-times
+toolmint-email-check-json.toolmint-ai.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-email-check-json.toolmint-ai.workers.dev/v1/check
+toolmint-fdic-bank.toolmint-ai.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-fdic-bank.toolmint-ai.workers.dev/bank
+369yz.pythonanywhere.com,1,fail,sampled route 404,HTTP 404 instead of 402,https://369yz.pythonanywhere.com/meter/v1/hook/score
+soi-manttos-agent-production.up.railway.app,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://soi-manttos-agent-production.up.railway.app/api/oil-condition
+usekestrel.vercel.app,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://usekestrel.vercel.app/api/v1/guard
+entreprenadkoll-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://entreprenadkoll-production.up.railway.app/x402/lookup
+pdf-editor-production-7c4b.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://pdf-editor-production-7c4b.up.railway.app/x402/compress
+cad402-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://cad402-production.up.railway.app/v1/validate
+01a1ab9b-1dff-7133-b557-07d1cb0a84cf-9b2464120.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a1ab9b-1dff-7133-b557-07d1cb0a84cf-9b2464120.vercel.app/api/trials/search
+toolmint-dep-migration.toolmint.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-dep-migration.toolmint.workers.dev/delta
+agent-distribution-gateway-4dica4sxk-team-nora1.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel GONE (the 402 is Vercel's billing page, not x402)",https://agent-distribution-gateway-4dica4sxk-team-nora1.vercel.app/api/v1/enrich/person
+seo-mcp-x402.abacusai.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://seo-mcp-x402.abacusai.app/verdict
+14ae9e246c.na113.preview.abacusai.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://14ae9e246c.na113.preview.abacusai.app/verdict
+api.mantismesh.com,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://api.mantismesh.com/v1/checkpoints
+toolmint-address-risk-bundle-json.toolmint.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://toolmint-address-risk-bundle-json.toolmint.workers.dev/risk
+toolmint-x402-doctor.toolmint.workers.dev,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://toolmint-x402-doctor.toolmint.workers.dev/check
+toolmint-census-geocode.toolmint.workers.dev,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://toolmint-census-geocode.toolmint.workers.dev/geocode
+gw.tolls.fun,1,down,down (timeout/429/502-504),HTTP 502 instead of 402,https://gw.tolls.fun/v1/data/tx/explain
+api.x402video.com,1,fail,auth runs before x402,HTTP 403 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://api.x402video.com/generate/seedance-fast/5s-720p
+falcondocs.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://falcondocs.vercel.app/v1/pdf-text
+api.redqueen-serving.cloud,1,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://api.redqueen-serving.cloud/v1/chat/completions
+falcon-sol-agents.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://falcon-sol-agents.vercel.app/v1/seller/report
+ascii-x402-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://ascii-x402-production.up.railway.app/v1/ascii-art
+cc-x402-check.cc-agentdesk.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://cc-x402-check.cc-agentdesk.workers.dev/v1/check
+cc-printable-pdf.cc-agentdesk.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://cc-x402-check.cc-agentdesk.workers.dev/v1/check
+x402-cent.x402-cent.workers.dev,1,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://x402-cent.x402-cent.workers.dev/sha256
+spark-api-preflight.replit.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://spark-api-preflight.replit.app/api/validate
+greedygoo-skill-x402.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://greedygoo-skill-x402.vercel.app/skill
+falcon-comps.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://falcon-comps.vercel.app/v1/financials
+solana-x402-microtools-mainnet.valecity.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://solana-x402-microtools-mainnet.valecity.workers.dev/api/tx-preview
+api.mach.gallery,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://api.mach.gallery/api/base/block-number
+logicnodes.io,1,fail,method not allowed,HTTP 405 instead of 402,http://logicnodes.io/paid/v1/tools/gas_estimate
+app.ox212.com,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://app.ox212.com/api/v1/agentic/x402/risk-check
+agentgate-coder.agentgate.workers.dev,1,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://agentgate-coder.agentgate.workers.dev/patch
+reportbazaar.app.workbuddy.host,1,fail,auth runs before x402,HTTP 403 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://reportbazaar.app.workbuddy.host/report/macro-patents
+x402-mcp.tokenizen.nl,1,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 406 instead of 402,https://x402-mcp.tokenizen.nl/mcp
+agent-utility-network.frosty-sound-4560.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-utility-network.frosty-sound-4560.workers.dev/v1/paid/vendor-intelligence
+far-desk.quickbeam.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://far-desk.quickbeam.workers.dev/mcp
+solene-fa2010da.base44.app,1,fail,no valid 402,402 challenge has no accepts[]; Coinbase validator: x402_version: x402Version is <nil> — this tool validates v2 only,https://solene-fa2010da.base44.app/functions/forensicsVerdict
+stable-enrich-git-payai-solana-facilitator-merit-systems.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://stable-enrich-git-payai-solana-facilitator-merit-systems.vercel.app/api/exa/search
+stable-enrich-anncfzk3u-merit-systems.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://stable-enrich-anncfzk3u-merit-systems.vercel.app/api/exa/search
+stable-enrich-ecdu27dk1-merit-systems.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://stable-enrich-ecdu27dk1-merit-systems.vercel.app/api/exa/search
+legit.gonna.bond,1,fail,sampled route 404,HTTP 404 instead of 402,https://legit.gonna.bond/v1/deep-check
+saascompare-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://saascompare-mainnet-production.up.railway.app/saas-compare
+saascost-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://saascost-mainnet-production.up.railway.app/saas-cost
+bestoffer-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://tenderfit-mainnet-production.up.railway.app/fit
+stockcheck-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://stockcheck-mainnet-production.up.railway.app/stock
+pricecheck-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://pricecheck-mainnet-production.up.railway.app/price
+api.market2000.xyz,1,fail,no valid 402,HTTP 400 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://api.market2000.xyz/trading/portfolio
+changecheck-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://changecheck-mainnet-production.up.railway.app/change
+requirementsextract-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://requirementsextract-mainnet-production.up.railway.app/requirements
+tenderfit-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://tenderfit-mainnet-production.up.railway.app/fit
+deadlinecheck-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://deadlinecheck-mainnet-production.up.railway.app/deadlines
+conditioncheck-mainnet-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://conditioncheck-mainnet-production.up.railway.app/check
+x402-api-production-266e.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://x402-api-production-266e.up.railway.app/v1/calls
+x402.miroshark.xyz,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://x402.miroshark.xyz/run
+reusefulshop.com,1,fail,sampled route 404,HTTP 404 instead of 402,https://reusefulshop.com/api/worth
+3c18b2d704b6940881478ee13baabb5a-dev.ctonew.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://3c18b2d704b6940881478ee13baabb5a-dev.ctonew.app/api/v1/verify_email
+markdown-extractor.jannioura.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://markdown-extractor.jannioura.workers.dev/
+wasm-geotiff-transcoder.jannioura.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://wasm-geotiff-transcoder.jannioura.workers.dev/
+burn-once-secret-vault.jannioura.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://markdown-extractor.jannioura.workers.dev/
+spa-dom-to-md.jannioura.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://spa-dom-to-md.jannioura.workers.dev/
+svg-bar-chart-renderer.jannioura.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://svg-bar-chart-renderer.jannioura.workers.dev/
+agentkyb.andy229651.workers.dev,1,fail,no valid 402,HTTP 406 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 400 instead of 402,https://agentkyb.andy229651.workers.dev/mcp-x402
+x402-ofac-api.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://x402-ofac-api.vercel.app/api/v1/sanctions-screen
+titan-frameworks-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://titan-frameworks-production.up.railway.app/mcp
+x-research-x402-n3ak8.ondigitalocean.app,1,fail,no valid 402,HTTP 400 instead of 402,http://x-research-x402-n3ak8.ondigitalocean.app/x402/read
+markdown-x402.nordman-tehau.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://markdown-x402.nordman-tehau.workers.dev/convert
+veriton-html-json-api.netlify.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://veriton-html-json-api.netlify.app/v1/html-to-json
+testmint.myproceeds.xyz,1,fail,sampled route 404,HTTP 404 instead of 402,https://testmint.myproceeds.xyz/api/transfer
+01a046b2-7104-74c2-8a02-04715d7235e1-odi2maj6s-xai-org.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a046b2-7104-74c2-8a02-04715d7235e1-odi2maj6s-xai-org.vercel.app/api/v1/chat
+01a046b2-7104-74c2-8a02-04715d7235e1-hktfmuhfi-xai-org.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a046b2-7104-74c2-8a02-04715d7235e1-hktfmuhfi-xai-org.vercel.app/api/v1/chat
+01a046b2-7104-74c2-8a02-04715d7235e1-mj99ttjfh-xai-org.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a046b2-7104-74c2-8a02-04715d7235e1-mj99ttjfh-xai-org.vercel.app/api/v1/chat
+01a046b2-7104-74c2-8a02-04715d7235e1-jmkrdwwwr-xai-org.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a046b2-7104-74c2-8a02-04715d7235e1-jmkrdwwwr-xai-org.vercel.app/api/v1/chat
+01a046b2-7104-74c2-8a02-04715d7235e1-1aw0hwejp-xai-org.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a046b2-7104-74c2-8a02-04715d7235e1-1aw0hwejp-xai-org.vercel.app/api/v1/chat
+01a046b2-7104-74c2-8a02-04715d7235e1-r5wpl3p4c-xai-org.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://01a046b2-7104-74c2-8a02-04715d7235e1-r5wpl3p4c-xai-org.vercel.app/api/v1/chat
+genuinegood.online,1,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://genuinegood.online/v1/grants/search
+cracked.ai,1,fail,sampled route 404,HTTP 404 instead of 402,https://cracked.ai/v1/run
+cqc-provider-mcp-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://cqc-provider-mcp-production.up.railway.app/mcp
+kassa-402.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://kassa-402.annushka1190.workers.dev/v1/digest
+agent-consensus.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-consensus.annushka1190.workers.dev/v1/vote/majority
+agent-forge.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-forge.annushka1190.workers.dev/v1/hash/sha256
+agent-format.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-format.annushka1190.workers.dev/v1/base64
+agent-quant.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-quant.annushka1190.workers.dev/v1/pct-change
+agent-prices.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-prices.annushka1190.workers.dev/v1/batch
+agent-link.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-link.annushka1190.workers.dev/v1/text/stats
+agent-prep.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-prep.annushka1190.workers.dev/v1/json/diff
+agent-clock.annushka1190.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-clock.annushka1190.workers.dev/v1/cron/next
+clearlot-hardware-hq.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",https://clearlot-hardware-hq.vercel.app/mcp
+base-sentinel-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://base-sentinel-production.up.railway.app/api/hash
+mind-maker-inference-dealer.max270756.chatgpt.site,1,fail,method not allowed,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 405 instead of 402,https://mind-maker-inference-dealer.max270756.chatgpt.site/v1/clawpump/inference
+cambrian-x402.vercel.app,1,fail,no valid 402,HTTP 400 instead of 402,http://cambrian-x402.vercel.app/api/premium
+jar-resolve-305248849433.europe-west1.run.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://jar-resolve-305248849433.europe-west1.run.app/v1/resolve
+srv1333421.hstgr.cloud,1,down,down (timeout/429/502-504),TypeError: error sending request for url (https://srv1333421.hstgr.cloud/token): client error (Connect): invalid peer ce,https://srv1333421.hstgr.cloud/token
+chipscan.steveyuowoo.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://chipscan.steveyuowoo.workers.dev/v1/chipscan
+city-campaign-production.up.railway.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://city-campaign-production.up.railway.app/raffle/spin
+api.minionlab.ai,1,fail,sampled route 404,HTTP 404 instead of 402,http://api.minionlab.ai/web/v1/credit/order
+blockrun-sol-staging-vbsbhh7lea-uc.a.run.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://blockrun-sol-staging-vbsbhh7lea-uc.a.run.app/api/v1/chat/completions
+sqlguard.io,1,down,down (timeout/429/502-504),HTTP 502 instead of 402,https://sqlguard.io/v1/cert
+alphagate-rho.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://alphagate-rho.vercel.app/api/v1/trade-guard
+testmint-q21lyoxbp-proceeds.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://testmint-q21lyoxbp-proceeds.vercel.app/api/transfer
+testmint-d3p2qf3rm-proceeds.vercel.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://testmint.myproceeds.xyz/api/transfer
+testmint-mhjxzmivl-proceeds.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://testmint-mhjxzmivl-proceeds.vercel.app/api/transfer
+testmint-m4s65rltb-proceeds.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://testmint-m4s65rltb-proceeds.vercel.app/api/transfer
+testmint-git-ak-fixes-proceeds.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://testmint-git-ak-fixes-proceeds.vercel.app/api/transfer
+chainfeed.leeworks.dev,1,fail,sampled route 404,HTTP 404 instead of 402,http://chainfeed.leeworks.dev/v1/query
+blockrun-sol-vbsbhh7lea-an.a.run.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://blockrun-sol-vbsbhh7lea-an.a.run.app/api/v1/chat/completions
+blockrun-sol-vbsbhh7lea-uc.a.run.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://blockrun-sol-vbsbhh7lea-uc.a.run.app/api/v1/chat/completions
+agent-toll.agentfetcher.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://agent-toll.agentfetcher.workers.dev/v1/extract
+appraxa-ip.b-kohlenbach.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,http://appraxa-ip.b-kohlenbach.workers.dev/v1/ip/basic
+relayzero.ai,1,fail,retired (410 Gone),HTTP 410 instead of 402; Coinbase validator: returns_402: Endpoint returned HTTP 410 instead of 402,https://relayzero.ai/v1/intel/scan/batch
+deepsynth.cs1.com,1,fail,auth runs before x402,HTTP 403 instead of 402,http://deepsynth.cs1.com/v1/distill
+nuza.io,1,down,down (timeout/429/502-504),HTTP 503 instead of 402,https://nuza.io/api/x402/rent
+testmint-git-ak-refactor-darkhorselabs.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://testmint-git-ak-refactor-darkhorselabs.vercel.app/api/transfer
+testmint-git-main-darkhorselabs.vercel.app,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://testmint-git-main-darkhorselabs.vercel.app/api/transfer
+tiresapi.com,1,fail,method not allowed,HTTP 405 instead of 402,http://tiresapi.com/api/v1/answers/best_price_near
+api.httpayer.com,1,down,down (timeout/429/502-504),HTTP 429 instead of 402,https://api.httpayer.com/relay
+aimorgan.vercel.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://aimorgan.vercel.app/api/x402/allocate
+c2pa.mppfy.com,1,fail,no valid 402,402 challenge has no accepts[]; Coinbase validator: x402_version: x402Version is <nil> — this tool validates v2 only,https://c2pa.mppfy.com/verify
+hustle-v2-qddwxsqsl-emblem-062a811d.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://hustle-v2-qddwxsqsl-emblem-062a811d.vercel.app/api/tools/execute/BASE_USDC/getLeaderboard
+hl-spot-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://hl-spot-production.up.railway.app/api/tokens
+prediction-markets-production-3e07.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://prediction-markets-production-3e07.up.railway.app/api/markets
+weather-api-x402-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://weather-api-x402-production.up.railway.app/api/weather
+gas-estimator-production-a95a.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://hl-spot-production.up.railway.app/api/tokens
+weather-api-production-c885.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://weather-api-production-c885.up.railway.app/api/weather
+dev.emblemvault.ai,1,fail,auth runs before x402,HTTP 401 instead of 402; Coinbase validator: returns_402: Endpoint returns 401 — auth middleware may be running before x402 middleware,https://dev.emblemvault.ai/api/tools/execute/unified/getAllPositions
+growthbase-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://growthbase-production.up.railway.app/purchase/polymarket-hidden-edge-scan
+intel.asrai.me,1,fail,method not allowed,HTTP 405 instead of 402,http://intel.asrai.me/search
+moviememo-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,https://moviememo-production.up.railway.app/entrypoints/soundtrack-list/invoke
+x402-x.madnodes.xyz,1,fail,sampled route 404,HTTP 404 instead of 402,http://x402-x.madnodes.xyz/twitter/user_by_screenname?twitter_screenname=Liminlin123
+api-x402.world.fun,1,fail,no valid 402,HTTP 400 instead of 402,http://api-x402.world.fun/api/mint
+catsanex.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://catsanex.up.railway.app/mint
+api.ethyai.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://api.ethyai.app/x402/ta
+based-canvas-afd317v2v-howards-projects-b5e2d62b.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://based-canvas-afd317v2v-howards-projects-b5e2d62b.vercel.app/api/buy-pixels/degen
+x402deadpunk.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402deadpunk.vercel.app/mint
+x402angryapes.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402angryapes.vercel.app/mint
+x402justapes.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402justapes.vercel.app/mint
+strategy-sim.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://strategy-sim.vercel.app/entrypoints/simulateLooping/invoke
+x402-demo-two.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://x402-demo-two.vercel.app/api/base/nft?typeFacilitator=payAI
+genadd.riftwood.workers.dev,1,fail,sampled route 404,HTTP 404 instead of 402,https://genadd.riftwood.workers.dev/opportunities
+api.streamformation.com,1,fail,sampled route 404,HTTP 404 instead of 402,http://api.streamformation.com/x402/donate
+old-faithful.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://old-faithful.up.railway.app/query-base
+rumourx402-api.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://rumourx402-api.vercel.app/rumours
+api.g402.ai,1,fail,sampled route 404,HTTP 404 instead of 402,http://api.g402.ai/api/today-test
+cre-demo-x402-gateway-386444934355.europe-west2.run.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://cre-demo-x402-gateway-386444934355.europe-west2.run.app/trigger_workflow_x402
+dev-api-x402.world.fun,1,fail,no valid 402,HTTP 400 instead of 402,http://dev-api-x402.world.fun/api/mint
+apipapai.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://apipapai.vercel.app/weather
+google.com,1,fail,sampled route 404,HTTP 404 instead of 402,https://google.com/api/ping
+liquidation-sentinel.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://liquidation-sentinel.up.railway.app/monitor
+fresh-market-watch-production.up.railway.app,1,fail,sampled route 404,HTTP 404 instead of 402,http://fresh-market-watch-production.up.railway.app/entrypoints/list/invoke
+xpay402.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",http://xpay402.vercel.app/mint
+my-first-sigma-azure.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_DISABLED (the 402 is Vercel's billing page, not x402)",http://xpay402.vercel.app/mint
+app.spheron.ai,1,fail,sampled route 404,HTTP 404 instead of 402,https://app.spheron.ai/api/lease-gpu/very-short-duration
+x402-dapp-web.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://x402-dapp-web.vercel.app/api/mint
+string-utils.dirtroad.dev,1,fail,auth runs before x402,HTTP 405 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://string-utils.dirtroad.dev/tools/paid/snake-to-camel
+penny-tech.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://penny-tech.vercel.app/api/mint
+x402-ectu12tiw-howe813s-projects.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402-ectu12tiw-howe813s-projects.vercel.app/life
+x402-test-seven.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://x402-test-seven.vercel.app/api/mint-reward
+hardx402.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",https://hardx402.vercel.app/api/weather
+x402pay.vercel.app,1,down,hosting disabled (Vercel),"hosting offline: Vercel DEPLOYMENT_NOT_FOUND (the 402 is Vercel's billing page, not x402)",http://x402pay.vercel.app/pong
+app.recaipe.com,1,fail,auth runs before x402,HTTP 403 instead of 402; Coinbase validator: returns_402: Endpoint returns 403 — auth middleware may be running before x402 middleware,https://app.recaipe.com/api/recipes
