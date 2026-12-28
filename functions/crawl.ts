@@ -1,4 +1,4 @@
-// x402 Watch crawler v6: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
+// x402 Watch crawler v8: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
 // Invoked by pg_cron (via pg_net) every few minutes. Uses the service role from the function env.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -89,11 +89,12 @@ async function probe(url: string): Promise<Res> {
         last = { status: "fail", http: 402, method: m, v: p.v, problem: p.problem, ms };
         continue; // a bare 402 on GET may still be a valid challenge on POST
       }
-      if (r.status === 200) return { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms };
+      // A GET 200 is often an info page for a POST-only paid route: keep it as a candidate and still try POST.
+      if (r.status === 200) { if (last.http !== 402 && last.status !== "free") last = { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms }; continue; }
       const st = [429, 502, 503, 504].includes(r.status) ? "down" : "fail";
-      if (last.http !== 402) last = { status: st, http: r.status, method: m, v: null, problem: `HTTP ${r.status} instead of 402`, ms };
+      if (last.http !== 402 && last.status !== "free") last = { status: st, http: r.status, method: m, v: null, problem: `HTTP ${r.status} instead of 402`, ms };
     } catch (e) {
-      if (last.http !== 402) last = { status: "down", http: null, method: m, v: null, problem: String(e).slice(0, 120), ms: Date.now() - t0 };
+      if (last.http !== 402 && last.status !== "free") last = { status: "down", http: null, method: m, v: null, problem: String(e).slice(0, 120), ms: Date.now() - t0 };
     }
   }
   return last;
