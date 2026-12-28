@@ -1,4 +1,4 @@
-// x402 Watch crawler v8: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
+// x402 Watch crawler v9: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
 // Invoked by pg_cron (via pg_net) every few minutes. Uses the service role from the function env.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -72,6 +72,8 @@ async function probe(url: string): Promise<Res> {
   const t0 = Date.now();
   let last: Res = { status: "down", http: null, method: "GET", v: null, problem: "unreachable", ms: 0 };
   if (!safeUrl(url)) return { status: "untestable", http: null, method: "GET", v: null, problem: "listed URL is a private, rebinding, shortener or reserved host: not probed", ms: 0 };
+  // results that a later method must not overwrite (only a valid 402 beats them)
+  const keep = () => last.http === 402 || last.status === "free" || last.http === 410;
   for (const m of ["GET", "POST"]) {
     try {
       const r = await safeFetch(url, {
@@ -90,11 +92,15 @@ async function probe(url: string): Promise<Res> {
         continue; // a bare 402 on GET may still be a valid challenge on POST
       }
       // A GET 200 is often an info page for a POST-only paid route: keep it as a candidate and still try POST.
-      if (r.status === 200) { if (last.http !== 402 && last.status !== "free") last = { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms }; continue; }
+      if (r.status === 200) { if (!keep() || last.http === 410) last = { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms }; continue; }
+      // 410 Gone = the seller retired the route on purpose: report it as down/retired, not as a conformance failure.
+      if (r.status === 410) { if (!keep()) last = { status: "down", http: 410, method: m, v: null, problem: `retired by seller (HTTP 410 Gone): ${body.replace(/\s+/g, " ").slice(0, 120)}`, ms }; continue; }
       const st = [429, 502, 503, 504].includes(r.status) ? "down" : "fail";
-      if (last.http !== 402 && last.status !== "free") last = { status: st, http: r.status, method: m, v: null, problem: `HTTP ${r.status} instead of 402`, ms };
+      // a POST 405 says nothing new when GET already answered: keep the GET result
+      if (m === "POST" && r.status === 405 && last.http !== null) continue;
+      if (!keep()) last = { status: st, http: r.status, method: m, v: null, problem: `HTTP ${r.status} instead of 402`, ms };
     } catch (e) {
-      if (last.http !== 402 && last.status !== "free") last = { status: "down", http: null, method: m, v: null, problem: String(e).slice(0, 120), ms: Date.now() - t0 };
+      if (!keep()) last = { status: "down", http: null, method: m, v: null, problem: String(e).slice(0, 120), ms: Date.now() - t0 };
     }
   }
   return last;
