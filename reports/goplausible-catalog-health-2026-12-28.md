@@ -49,11 +49,17 @@ The longer form is the raw genesis hash. It isn't a valid CAIP-2 reference: refe
 - **Live 402s:** 1,227 listings on 85 hosts send the full hash; 662 send the canonical ID.
 - **The two disagree:** 257 listings send the canonical ID in their live 402, while the catalog lists the full hash for the same chain, asset and payTo. These include agent402.tools (198), coil.trade (21) and api.synergybcpacific.com (16).
 
+**Where the long form comes from:**
+- GoPlausible's `@x402-avm/avm` package (2.6.1, the latest on npm) exports `ALGORAND_MAINNET_CAIP2 = "algorand:wGHE2…kit8="`, the full hash. Its README documents the canonical form.
+- The upstream `@x402/avm` package (2.35.0) uses only the canonical IDs.
+- The facilitator's `/supported` endpoint advertises **both** spellings for MainNet and TestNet, so **payments settle either way**. The problem is limited to matching and discovery.
+
 **Why it matters:** clients, wallets and indexers match `network` as a string. A client configured for `algorand:wGHE2…N73k` (what the x402 SDK exports) won't see these listings or offers as the chain it supports. Cross-catalog tools see the same chain under two IDs.
 
 **Fix:**
 - **Sellers:** emit the canonical ID. If you use `@x402-avm/*` or the x402 AVM mechanism, import the exported constant instead of building the ID from the genesis hash.
 - **Catalogs:** normalize to the canonical ID when indexing, and accept both spellings when matching.
+- **SDK:** export the canonical constant, and keep the full-hash form only as an accepted alias.
 
 `x402check` now flags this in catalog and live mode: "network '…kit8=' is not valid CAIP-2 … the canonical id is 'algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k'". It also reports spelling-only differences separately from real drift.
 
