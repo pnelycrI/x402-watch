@@ -1,4 +1,4 @@
-// x402 Watch crawler: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
+// x402 Watch crawler v6: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
 // Invoked by pg_cron (via pg_net) every few minutes. Uses the service role from the function env.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -39,13 +39,40 @@ function parse402(headers: Headers, body: string): { ok: boolean; v: number | nu
   return { ok: true, v, problem: null };
 }
 
+// Catalogs are self-reported: some entries are SSRF probes (DNS-rebinding names that resolve to 127.0.0.1 or
+// 169.254.169.254, OOB catchers, URL shorteners). Never fetch those, and re-check every redirect hop.
+const BLOCK = /(^|\.)(rbndr\.us|sslip\.io|nip\.io|xip\.io|traefik\.me|localtest\.me|lvh\.me|oast\.(fun|pro|live|site|online|me)|interact\.sh|burpcollaborator\.net|webhook\.site|pipedream\.net|tinyurl\.com|bit\.ly|t\.co|is\.gd|rb\.gy|invalid|test|example|local|internal|localhost)$/i;
+const PRIV = /^(0\.|10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|\[|::)/;
+function safeUrl(u: string): boolean {
+  try {
+    const x = new URL(u);
+    if (x.protocol !== "https:" && x.protocol !== "http:") return false;
+    if (x.port && x.port !== "443" && x.port !== "80") return false;
+    const h = x.hostname.toLowerCase();
+    return !BLOCK.test(h) && !PRIV.test(h) && !/^\d+$/.test(h);
+  } catch { return false; }
+}
+
+async function safeFetch(url: string, init: RequestInit): Promise<Response> {
+  let u = url;
+  for (let hop = 0; hop < 4; hop++) {
+    if (!safeUrl(u)) throw new Error(`blocked URL (private, rebinding, shortener or reserved host): ${new URL(u).hostname}`);
+    const r = await fetch(u, { ...init, redirect: "manual" });
+    const loc = r.headers.get("location");
+    if (r.status >= 300 && r.status < 400 && loc) { await r.body?.cancel(); u = new URL(loc, u).toString(); continue; }
+    return r;
+  }
+  throw new Error("too many redirects");
+}
+
 async function probe(url: string): Promise<Res> {
   const t0 = Date.now();
   let last: Res = { status: "down", http: null, method: "GET", v: null, problem: "unreachable", ms: 0 };
+  if (!safeUrl(url)) return { status: "untestable", http: null, method: "GET", v: null, problem: "listed URL is a private, rebinding, shortener or reserved host: not probed", ms: 0 };
   for (const m of ["GET", "POST"]) {
     try {
-      const r = await fetch(url, {
-        method: m, redirect: "follow", signal: AbortSignal.timeout(9000),
+      const r = await safeFetch(url, {
+        method: m, signal: AbortSignal.timeout(9000),
         headers: { "User-Agent": UA, Accept: "application/json", ...(m === "POST" ? { "Content-Type": "application/json" } : {}) },
         body: m === "POST" ? "" : undefined,
       });
