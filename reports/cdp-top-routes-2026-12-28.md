@@ -46,9 +46,9 @@ If you rank sellers by payers (we do on the [x402 Watch board](https://pnelycri.
 ## Reproduce
 
 ```bash
-# catalog (stream it: the full dump is about 200 MB of JSON)
-curl -s "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=1000&offset=0"
-# one route
+# the whole sweep (x402check >= 0.5.3 filters while paging; the full catalog is about 200 MB of JSON)
+python3 x402check.py --discovery https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources --min-payers 10 --workers 8
+# one route, with Coinbase's validator
 python3 x402check.py --url https://laso.finance/get-card --cdp all
 ```
 
