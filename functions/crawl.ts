@@ -41,14 +41,17 @@ function parse402(headers: Headers, body: string): { ok: boolean; v: number | nu
 
 // Catalogs are self-reported: some entries are SSRF probes (DNS-rebinding names that resolve to 127.0.0.1 or
 // 169.254.169.254, OOB catchers, URL shorteners). Never fetch those, and re-check every redirect hop.
-const BLOCK = /(^|\.)(rbndr\.us|sslip\.io|nip\.io|xip\.io|traefik\.me|localtest\.me|lvh\.me|oast\.(fun|pro|live|site|online|me)|interact\.sh|burpcollaborator\.net|webhook\.site|pipedream\.net|tinyurl\.com|bit\.ly|t\.co|is\.gd|rb\.gy|invalid|test|example|local|internal|localhost)$/i;
+const BLOCK = /(^|\.)(rbndr\.us|localtest\.me|lvh\.me|oast\.(fun|pro|live|site|online|me)|interact\.sh|burpcollaborator\.net|webhook\.site|pipedream\.net|tinyurl\.com|bit\.ly|t\.co|is\.gd|rb\.gy|invalid|test|example|local|internal|localhost)$/i;
 const PRIV = /^(0\.|10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|\[|::)/;
+const WILD = /(^|\.)(sslip\.io|nip\.io|xip\.io|traefik\.me)$/;
 function safeUrl(u: string): boolean {
   try {
     const x = new URL(u);
     if (x.protocol !== "https:" && x.protocol !== "http:") return false;
     if (x.port && x.port !== "443" && x.port !== "80") return false;
     const h = x.hostname.toLowerCase();
+    // wildcard-IP DNS (sslip.io, nip.io, traefik.me...) is used by real sellers: allow only if the embedded IPv4 is public
+    if (WILD.test(h)) { const m = h.match(/(\d{1,3})[.-](\d{1,3})[.-](\d{1,3})[.-](\d{1,3})\.[a-z.]+$/); if (!m || PRIV.test(m.slice(1, 5).join(".") + ".")) return false; }
     return !BLOCK.test(h) && !PRIV.test(h) && !/^\d+$/.test(h);
   } catch { return false; }
 }
