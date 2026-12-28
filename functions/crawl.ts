@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
     await fetch(`${SB}/rest/v1/transitions`, { method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify(trans) });
     const hosts = trans.map((t) => `"${t.host}"`).join(",");
     const mons: any[] = await (await fetch(`${SB}/rest/v1/monitors?host=in.(${hosts})&paid_until=gt.${now}&select=host,webhook`, { headers: H })).json();
-    await Promise.all((Array.isArray(mons) ? mons : []).filter((m) => m.webhook).map((m) => {
+    await Promise.all((Array.isArray(mons) ? mons : []).filter((m) => m.webhook && safeUrl(m.webhook)).map((m) => {
       const t = trans.find((x) => x.host === m.host)!;
       return fetch(m.webhook, { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000),
         body: JSON.stringify({ source: "x402-watch", host: t.host, from: t.from_status, to: t.to_status, problem: t.problem, at: now, status: `https://legbdronbiaobhxhvgzg.supabase.co/functions/v1/api/status?host=${t.host}` }) }).catch(() => {});
