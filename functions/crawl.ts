@@ -1,11 +1,11 @@
-// x402 Watch crawler v10: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
+// x402 Watch crawler v11: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
 // Invoked by pg_cron (via pg_net) every few minutes. Uses the service role from the function env.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const H = { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
 const UA = "x402-watch/0.1 (+https://github.com/pnelycrI/x402-conformance-check)";
 
-type Res = { status: string; http: number | null; method: string; v: number | null; problem: string | null; ms: number };
+type Res = { status: string; http: number | null; method: string; v: number | null; problem: string | null; ms: number; hint?: string };
 
 function b64json(s: string): any {
   try {
@@ -100,6 +100,8 @@ async function probe(url: string): Promise<Res> {
       if (r.status === 200) { if (!keep() || last.http === 410) last = { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms }; continue; }
       // 410 Gone = the seller retired the route on purpose: report it as down/retired, not as a conformance failure.
       if (r.status === 410) { if (!keep()) last = { status: "down", http: 410, method: m, v: null, problem: `retired by seller (HTTP 410 Gone): ${body.replace(/\s+/g, " ").slice(0, 120)}`, ms }; continue; }
+      // GET 200 info page + POST 400/415/422 on an empty body: likely a POST-only paid route that validates the body first
+      if (m === "POST" && [400, 415, 422].includes(r.status) && last.status === "free" && last.method === "GET") { last.hint = `post${r.status}`; continue; }
       const st = [429, 502, 503, 504].includes(r.status) ? "down" : "fail";
       // a POST 405 says nothing new when GET already answered: keep the GET result
       if (m === "POST" && r.status === 405 && last.http !== null) continue;
@@ -148,6 +150,10 @@ Deno.serve(async (req) => {
     const r = await probe(s.sample_url);
     if (r.status === "fail" && TPL.test(s.sample_url) && r.http !== 402) { r.status = "untestable"; r.problem = `listed sample is a route template (${r.problem})`; }
     else if (r.status === "fail" && MCP.test(s.sample_url) && [400, 405, 406, 415].includes(r.http)) { r.status = "untestable"; r.problem = `MCP tool endpoint: paid per JSON-RPC tool call, not testable with a bare HTTP probe (got HTTP ${r.http})`; }
+    else if (r.status === "free" && r.hint) {
+      const c = await cdp(s.sample_url, "POST");
+      if (c?.valid) { r.status = "pass"; r.http = 402; r.method = "POST"; r.problem = `GET serves an info page; POST 402 only with a valid body (empty POST got HTTP ${r.hint.slice(4)}); Coinbase validator: VALID`; }
+    }
     else if (r.status === "fail" && r.http !== 404) {
       const c = await cdp(s.sample_url, r.method);
       if (c?.valid) { r.status = "pass"; r.problem = `402 only with a valid request body (empty probe got HTTP ${r.http}); Coinbase validator: VALID`; }
