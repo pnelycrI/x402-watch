@@ -1,4 +1,4 @@
-// x402 Watch crawler v9: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
+// x402 Watch crawler v10: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
 // Invoked by pg_cron (via pg_net) every few minutes. Uses the service role from the function env.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -92,6 +92,11 @@ async function probe(url: string): Promise<Res> {
         continue; // a bare 402 on GET may still be a valid challenge on POST
       }
       // A GET 200 is often an info page for a POST-only paid route: keep it as a candidate and still try POST.
+      // A 200 HTML page whose <title> announces an outage (maintenance, security investigation, suspended) is down, not free.
+      if (r.status === 200 && /<title>[^<]*(is down|down for|under maintenance|maintenance mode|security investigation|site suspended|account suspended|temporarily unavailable)[^<]*<\/title>/i.test(body)) {
+        const t = (body.match(/<title>([^<]*)<\/title>/i) || [, ""])[1].trim().slice(0, 100);
+        return { status: "down", http: 200, method: m, v: null, problem: `outage page: "${t}"`, ms };
+      }
       if (r.status === 200) { if (!keep() || last.http === 410) last = { status: "free", http: 200, method: m, v: null, problem: "answers 200 without payment", ms }; continue; }
       // 410 Gone = the seller retired the route on purpose: report it as down/retired, not as a conformance failure.
       if (r.status === 410) { if (!keep()) last = { status: "down", http: 410, method: m, v: null, problem: `retired by seller (HTTP 410 Gone): ${body.replace(/\s+/g, " ").slice(0, 120)}`, ms }; continue; }
