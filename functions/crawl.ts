@@ -1,4 +1,4 @@
-// x402 Watch crawler v11: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
+// x402 Watch crawler v12: probes the sellers that are most overdue and records whether each still serves a valid unpaid x402 challenge.
 // Invoked by pg_cron (via pg_net) every few minutes. Uses the service role from the function env.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -153,6 +153,11 @@ Deno.serve(async (req) => {
     else if (r.status === "free" && r.hint) {
       const c = await cdp(s.sample_url, "POST");
       if (c?.valid) { r.status = "pass"; r.http = 402; r.method = "POST"; r.problem = `GET serves an info page; POST 402 only with a valid body (empty POST got HTTP ${r.hint.slice(4)}); Coinbase validator: VALID`; }
+    }
+    else if (r.status === "free") {
+      // Free trials: some sellers answer the first unpaid call per IP/endpoint with real data, then 402. Probe once more before calling it free.
+      const r2 = await probe(s.sample_url);
+      if (r2.status === "pass") { Object.assign(r, r2); r.problem = `free trial: first unpaid call answered 200, the next one a valid 402 (${r2.method})`; }
     }
     else if (r.status === "fail" && r.http !== 404) {
       const c = await cdp(s.sample_url, r.method);
